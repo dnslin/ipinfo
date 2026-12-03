@@ -113,7 +113,7 @@ jobs:
             -e GEOIP_UPDATE_INTERVAL=0 -e RISK_AUTO_UPDATE=0 "$image_id")
           trap 'docker logs "$container"; docker rm -fv "$container" >/dev/null' EXIT
           curl --fail --silent --show-error --output /dev/null --max-time 4 \
-            --retry 20 --retry-delay 1 --retry-connrefused "$SMOKE_BASE_URL/api/init"
+            --retry 20 --retry-delay 1 --retry-max-time 45 --retry-all-errors "$SMOKE_BASE_URL/api/init"
           node --test tests/smoke.test.mjs
 
       - name: Log in to GitHub Container Registry
