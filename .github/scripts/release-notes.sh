@@ -53,13 +53,14 @@ cat <<NOTES
 ## Docker
 
 \`\`\`bash
-docker run -d --name ipinfo -p 3000:3000 \\
+docker run -d --name ipinfo -p 127.0.0.1:3000:3000 \\
+  -e DNS_SERVERS=223.5.5.5,1.1.1.1 \\
   -v "\$(pwd)/data:/app/lib/data" \\
   --restart unless-stopped \\
   $image:$version
 \`\`\`
 
-镜像标签：\`$version\`、\`${version%.*}\`、\`${version%%.*}\`、\`latest\`（linux/amd64）。GeoIP 数据库不在镜像内，首次启动时下载到挂载的 \`data\` 目录。
+镜像工作流成功后可拉取以下标签。镜像标签：\`$version\`、\`${version%.*}\`、\`${version%%.*}\`、\`latest\`（linux/amd64）。GeoIP 数据库不在镜像内，首次启动时下载到挂载的 \`data\` 目录。
 
 NOTES
 

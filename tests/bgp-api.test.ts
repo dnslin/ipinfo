@@ -178,5 +178,7 @@ test("IPv4 connection timeouts alongside unavailable IPv6 return 504 with the at
   });
   const response = await query();
   assert.equal(response.status, 504);
-  assert.match((await response.json()).error, /超时.*ETIMEDOUT 193\.0\.6\.150:443/);
+  const body = await response.json();
+  assert.equal(body.code, "UPSTREAM_TIMEOUT");
+  assert.doesNotMatch(JSON.stringify(body), /ETIMEDOUT|193\.0\.6\.150/);
 });

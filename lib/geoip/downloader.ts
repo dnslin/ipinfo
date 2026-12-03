@@ -1,7 +1,7 @@
 import { singleton } from "../singleton";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { Readable } from "node:stream";
+import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as NodeReadableStream } from "node:stream/web";
 import { Reader } from "mmdb-lib";
@@ -15,10 +15,18 @@ const DATABASE_URLS = {
 };
 
 type DatabaseName = keyof typeof DATABASE_URLS;
+const MiB = 1024 * 1024;
+const DATABASE_LIMITS: Record<DatabaseName, number> = {
+  "GeoLite2-City.mmdb": 128 * MiB,
+  "GeoLite2-ASN.mmdb": 64 * MiB,
+  "GeoCN.mmdb": 64 * MiB,
+};
+export const fileIdentity = Symbol("databaseFileIdentity");
 const VERSIONS_FILE = "versions.json";
 
 export interface DatabaseStatus {
   name: string;
+  [fileIdentity]?: string;
   exists: boolean;
   size: number;
   lastModified: Date | null;
@@ -56,7 +64,10 @@ export class DatabaseDownloader {
   // 校验需要读取整个文件，按大小与修改时间缓存结果，状态接口可以频繁调用。
   private validated = new Map<string, { key: string; status: Pick<DatabaseStatus, "isValid" | "databaseType" | "buildDate" | "error"> }>();
 
-  constructor(private readonly dbPath = path.join(process.cwd(), "lib", "data")) {}
+  constructor(
+    private readonly dbPath = path.join(process.cwd(), "lib", "data"),
+    private readonly limits = DATABASE_LIMITS,
+  ) {}
 
   getDatabasePath(filename: string): string {
     return path.join(this.dbPath, filename);
@@ -64,7 +75,9 @@ export class DatabaseDownloader {
 
   private readVersions(): Partial<Record<DatabaseName, VersionRecord>> {
     try {
-      return JSON.parse(fs.readFileSync(this.getDatabasePath(VERSIONS_FILE), "utf8"));
+      const filepath = this.getDatabasePath(VERSIONS_FILE);
+      if (fs.statSync(filepath).size > 64 * 1024) return {};
+      return JSON.parse(fs.readFileSync(filepath, "utf8"));
     } catch {
       return {};
     }
@@ -96,7 +109,9 @@ export class DatabaseDownloader {
         const stats = fs.statSync(filepath);
         status.size = stats.size;
         status.lastModified = stats.mtime;
-        const key = `${stats.size}:${stats.mtimeMs}`;
+        const key = `${stats.dev}:${stats.ino}:${stats.size}:${stats.mtimeMs}:${stats.ctimeMs}`;
+        status[fileIdentity] = key;
+        if (!stats.isFile() || stats.size > this.limits[name as DatabaseName]) throw new Error("数据库文件类型或大小超出限制");
         let cached = this.validated.get(name);
         if (cached?.key !== key) {
           try {
@@ -135,6 +150,7 @@ export class DatabaseDownloader {
   private async downloadMissing(): Promise<DatabaseStatus[]> {
     const statuses = await this.checkDatabases();
     const missing = statuses.filter((database) => !database.isValid);
+    if (!missing.length) return statuses;
     await Promise.allSettled(missing.map((database) => this.downloadDatabase(database.name)));
 
     const finalStatuses = await this.checkDatabases();
@@ -164,9 +180,21 @@ export class DatabaseDownloader {
     try {
       fs.mkdirSync(this.dbPath, { recursive: true });
       const response = await fetch(url, { signal: AbortSignal.timeout(120_000) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      if (!response.ok) {
+        await response.body?.cancel();
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
       if (!response.body) throw new Error("响应体为空");
-      await pipeline(Readable.fromWeb(response.body as NodeReadableStream), fs.createWriteStream(partialPath));
+      const limit = this.limits[filename as DatabaseName];
+      let size = 0;
+      const budget = new Transform({
+        transform(chunk: Buffer, _encoding, callback) {
+          size += chunk.length;
+          if (size > limit) callback(new Error("数据库下载超过大小限制"));
+          else callback(null, chunk);
+        },
+      });
+      await pipeline(Readable.fromWeb(response.body as NodeReadableStream), budget, fs.createWriteStream(partialPath));
       // Parse the actual format. Database sizes change between releases.
       const reader = new Reader(fs.readFileSync(partialPath));
       return { partialPath, buildDate: reader.metadata.buildEpoch };
@@ -221,7 +249,7 @@ export class DatabaseDownloader {
           return { name, outcome: "updated", version };
         } catch (error) {
           const message = describeFetchError(error);
-          console.warn(`数据库 ${name} 更新失败 (${source}): ${message}`);
+          console.warn(`数据库 ${name} 更新失败: ${message}`);
           return { name, outcome: "failed", version, message };
         }
       }));

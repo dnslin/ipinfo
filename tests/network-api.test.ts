@@ -13,11 +13,14 @@ test("an upstream connection failure is not cached as a successful network looku
     if (url.startsWith("https://rdap.org/")) return new Response(null, { status: 404 });
     throw new TypeError("fetch failed", { cause: Object.assign(new Error("connect timeout"), { code: "ETIMEDOUT", address: "193.0.6.150", port: 443 }) });
   });
+  const log = mock.method(console, "warn", () => {});
   const response = await query("9.9.9.9");
   assert.match(response.headers.get("cache-control") ?? "", /no-store/);
   const body = await response.json();
   assert.equal(body.routing.ok, false);
-  assert.match(body.routing.error, /超时.*193\.0\.6\.150/);
+  assert.equal(body.routing.code, "UPSTREAM_TIMEOUT");
+  assert.doesNotMatch(JSON.stringify(body), /193\.0\.6\.150/);
+  assert.ok(log.mock.calls.some((call) => call.arguments.join(" ").includes("193.0.6.150")));
   assert.deepEqual(body.ptr, { ok: true, data: ["dns.example"] });
 });
 
@@ -34,7 +37,8 @@ test("a failed RPKI request keeps its diagnostic and can be retried immediately"
   const first = await query("1.0.0.1");
   const body = await first.json();
   assert.equal(body.routing.ok, true);
-  assert.match(body.routing.data.rpkiError, /193\.0\.6\.150/);
+  assert.equal(body.routing.data.rpkiErrorCode, "UPSTREAM_TIMEOUT");
+  assert.doesNotMatch(JSON.stringify(body), /193\.0\.6\.150/);
   assert.match(first.headers.get("cache-control") ?? "", /no-store/);
   const second = await query("1.0.0.1");
   assert.equal((await second.json()).routing.data.rpki.status, "valid");
@@ -91,7 +95,7 @@ test("HTTP errors are returned immediately rather than retried as timeouts", asy
   const response = await query("102.151.172.154");
   const body = await response.json();
   assert.equal(body.routing.ok, false);
-  assert.match(body.routing.error, /HTTP 503/);
+  assert.equal(body.routing.code, "UPSTREAM_UNAVAILABLE");
   assert.equal(attempts, 1);
 });
 

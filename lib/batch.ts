@@ -1,11 +1,26 @@
+import { normalizeQueryTarget } from "./domain";
 import type { IPInfo } from "./store";
 
 export type BatchRow = { query: string; ok: true; data: IPInfo } | { query: string; ok: false; error: string };
 
-// 每行一个或多个目标，可用空格、逗号、分号分隔；# 之后视为注释。保留首次出现的顺序。
-export function parseBatchInput(text: string): string[] {
-  const targets = text.split(/\r?\n/).flatMap((line) => line.replace(/#.*$/, "").split(/[\s,;，；]+/)).map((item) => item.trim()).filter(Boolean);
-  return [...new Set(targets)];
+// URLs occupy one line so a comma, semicolon or space in a pasted URL can
+// never turn part of its query string into a separate lookup.
+export function parseBatchInput(text: string): { targets: string[]; invalidLines: number[] } {
+  const targets = new Set<string>();
+  const invalidLines: number[] = [];
+  for (const [index, line] of text.split(/\r?\n/).entries()) {
+    const content = line.split("#", 1)[0].trim();
+    if (!content) continue;
+    const items = /[/?]/.test(content) ? [content] : content.split(/[\s,;，；]+/).filter(Boolean);
+    let invalid = false;
+    for (const item of items) {
+      const target = normalizeQueryTarget(item);
+      if (target) targets.add(target);
+      else invalid = true;
+    }
+    if (invalid) invalidLines.push(index + 1);
+  }
+  return { targets: [...targets], invalidLines };
 }
 
 const COLUMNS: [string, (row: BatchRow) => string | number | undefined][] = [

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { afterEach, mock, test } from "node:test";
+import { afterEach, beforeEach, mock, test } from "node:test";
 import { NextRequest } from "next/server";
 import { proxy } from "../proxy";
 import { formatText, isCLIRequest } from "../lib/cli-format";
@@ -8,6 +8,7 @@ import { GET as cliPath } from "../app/api/cli/[...slug]/route";
 import { geoIPService } from "../lib/geoip";
 import type { IPInfo } from "../lib/store";
 
+beforeEach(() => { mock.property(process, "env", { ...process.env, CLIENT_IP_HEADER: "X-Real-IP" }); });
 afterEach(() => mock.restoreAll());
 
 const curl = { "user-agent": "curl/8.7.1" };
@@ -39,6 +40,15 @@ test("path shortcuts rewrite for the CLI and redirect browsers to a shareable qu
   const redirect = proxy(new NextRequest("http://localhost/example.com", { headers: browser }));
   assert.equal(redirect.status, 307);
   assert.equal(new URL(redirect.headers.get("location")!).search, "?q=example.com");
+});
+
+test("legacy shortcuts and shared links keep URL details out of redirects and referrers", () => {
+  const raw = "https://example.net/private?signature=fixture#frag";
+  const shortcut = proxy(new NextRequest(`http://localhost/${encodeURIComponent(raw)}`, { headers: browser }));
+  assert.equal(new URL(shortcut.headers.get("location")!).search, "?q=example.net");
+  assert.equal(shortcut.headers.get("referrer-policy"), "no-referrer");
+  const page = proxy(new NextRequest(`http://localhost/?q=${encodeURIComponent(raw)}`, { headers: browser }));
+  assert.equal(page.headers.get("referrer-policy"), "no-referrer");
 });
 
 test("static files and app pages are not mistaken for lookup targets", () => {

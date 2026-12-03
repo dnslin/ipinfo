@@ -55,9 +55,8 @@ export class StartupCheckService {
   private async initialize(): Promise<void> {
     try {
       // Explicit initialization retries missing supplements; normal lookups reuse open readers.
-      await geoIPReader.refresh();
+      if (await geoIPReader.refresh()) globalIPCache.clear();
       await this.checkDatabases();
-      globalIPCache.clear();
     } catch (error) {
       await this.checkDatabases();
       this.status.canQuery = false;

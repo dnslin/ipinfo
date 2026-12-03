@@ -1,0 +1,3037 @@
+{
+  "complete": true,
+  "actualSuiteRuns": 256,
+  "expectedSuiteRuns": 256,
+  "controls": [
+    {
+      "mutation": "control",
+      "variant": "full",
+      "exit": 0,
+      "counts": {
+        "tests": 181,
+        "failed": 0,
+        "passed": 181,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 181,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_lookup_format",
+      "exit": 0,
+      "counts": {
+        "tests": 166,
+        "failed": 0,
+        "passed": 166,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 166,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_geoip_map",
+      "exit": 0,
+      "counts": {
+        "tests": 149,
+        "failed": 0,
+        "passed": 149,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 149,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_bgp_network",
+      "exit": 0,
+      "counts": {
+        "tests": 136,
+        "failed": 0,
+        "passed": 136,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 136,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_client_ui",
+      "exit": 0,
+      "counts": {
+        "tests": 156,
+        "failed": 0,
+        "passed": 156,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 156,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_risk",
+      "exit": 0,
+      "counts": {
+        "tests": 138,
+        "failed": 0,
+        "passed": 138,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 138,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_connection_guard",
+      "exit": 0,
+      "counts": {
+        "tests": 160,
+        "failed": 0,
+        "passed": 160,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 160,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control",
+      "variant": "without_source_static",
+      "exit": 0,
+      "counts": {
+        "tests": 181,
+        "failed": 0,
+        "passed": 181,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 181,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "full",
+      "exit": 0,
+      "counts": {
+        "tests": 181,
+        "failed": 0,
+        "passed": 181,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 181,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_lookup_format",
+      "exit": 0,
+      "counts": {
+        "tests": 166,
+        "failed": 0,
+        "passed": 166,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 166,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_geoip_map",
+      "exit": 0,
+      "counts": {
+        "tests": 149,
+        "failed": 0,
+        "passed": 149,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 149,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_bgp_network",
+      "exit": 0,
+      "counts": {
+        "tests": 136,
+        "failed": 0,
+        "passed": 136,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 136,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_client_ui",
+      "exit": 0,
+      "counts": {
+        "tests": 156,
+        "failed": 0,
+        "passed": 156,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 156,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_risk",
+      "exit": 0,
+      "counts": {
+        "tests": 138,
+        "failed": 0,
+        "passed": 138,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 138,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_connection_guard",
+      "exit": 0,
+      "counts": {
+        "tests": 160,
+        "failed": 0,
+        "passed": 160,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 160,
+        "suites": 0
+      }
+    },
+    {
+      "mutation": "control_end",
+      "variant": "without_source_static",
+      "exit": 0,
+      "counts": {
+        "tests": 181,
+        "failed": 0,
+        "passed": 181,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 181,
+        "suites": 0
+      }
+    }
+  ],
+  "controlErrors": [],
+  "sampleMutations": 30,
+  "fullRunMutationsCompleted": 30,
+  "fullDetected": 22,
+  "fullSurvived": 8,
+  "fullInvalidRuns": [],
+  "survivingMutations": [
+    "cli_precision",
+    "map_dateline",
+    "map_zoom",
+    "bgp_country_search",
+    "store_history_limit",
+    "risk_coverage",
+    "risk_source_order",
+    "homepage_title"
+  ],
+  "sourceStatic": {
+    "removedTestFiles": [],
+    "reason": "No unit tests read product source; two read runtime-created cache/snapshot JSON. Source-static class is empty.",
+    "actualRuns": 30,
+    "actualDetections": 22,
+    "differenceFromFull": []
+  },
+  "groups": [
+    {
+      "group": "lookup_format",
+      "files": 4,
+      "controlTests": 15,
+      "mutationsDetectedByGroup": 6,
+      "exclusiveDetections": 6,
+      "overlapDetections": 0,
+      "actualRunsWithoutGroup": 30,
+      "actualDetectedWithoutGroup": 16,
+      "exclusiveMutations": [
+        "batch_duplicates",
+        "csv_bom",
+        "csv_longitude",
+        "cli_padding",
+        "dns_selection",
+        "dns_display"
+      ]
+    },
+    {
+      "group": "geoip_map",
+      "files": 4,
+      "controlTests": 32,
+      "mutationsDetectedByGroup": 4,
+      "exclusiveDetections": 4,
+      "overlapDetections": 0,
+      "actualRunsWithoutGroup": 30,
+      "actualDetectedWithoutGroup": 18,
+      "exclusiveMutations": [
+        "geoip_coordinates",
+        "geoip_postal",
+        "geoip_zero_accuracy",
+        "map_zero"
+      ]
+    },
+    {
+      "group": "bgp_network",
+      "files": 6,
+      "controlTests": 45,
+      "mutationsDetectedByGroup": 5,
+      "exclusiveDetections": 5,
+      "overlapDetections": 0,
+      "actualRunsWithoutGroup": 30,
+      "actualDetectedWithoutGroup": 17,
+      "exclusiveMutations": [
+        "bgp_limit",
+        "bgp_sort",
+        "routing_origin_order",
+        "rdap_registered",
+        "network_error_detail"
+      ]
+    },
+    {
+      "group": "client_ui",
+      "files": 3,
+      "controlTests": 25,
+      "mutationsDetectedByGroup": 3,
+      "exclusiveDetections": 3,
+      "overlapDetections": 0,
+      "actualRunsWithoutGroup": 30,
+      "actualDetectedWithoutGroup": 19,
+      "exclusiveMutations": [
+        "store_error",
+        "theme_scheme",
+        "ui_coordinates"
+      ]
+    },
+    {
+      "group": "risk",
+      "files": 5,
+      "controlTests": 43,
+      "mutationsDetectedByGroup": 4,
+      "exclusiveDetections": 4,
+      "overlapDetections": 0,
+      "actualRunsWithoutGroup": 30,
+      "actualDetectedWithoutGroup": 18,
+      "exclusiveMutations": [
+        "ui_country_compare",
+        "risk_historical_class",
+        "risk_evidence_time",
+        "risk_title"
+      ]
+    },
+    {
+      "group": "connection_guard",
+      "files": 4,
+      "controlTests": 21,
+      "mutationsDetectedByGroup": 0,
+      "exclusiveDetections": 0,
+      "overlapDetections": 0,
+      "actualRunsWithoutGroup": 30,
+      "actualDetectedWithoutGroup": 22,
+      "exclusiveMutations": []
+    }
+  ],
+  "perFile": [
+    {
+      "file": "tests/api-guard.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/batch-format.test.ts",
+      "detectedMutations": 3,
+      "exclusiveMutations": 3
+    },
+    {
+      "file": "tests/bgp-api.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/bgp-chart.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/bgp-explorer.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/cli-proxy.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/domain-lookup.test.ts",
+      "detectedMutations": 2,
+      "exclusiveMutations": 2
+    },
+    {
+      "file": "tests/dual-stack.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/geoip.test.ts",
+      "detectedMutations": 3,
+      "exclusiveMutations": 3
+    },
+    {
+      "file": "tests/ip-detection.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/map-camera.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/map-tiles.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/map-types.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/network-api.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/network-intel.test.ts",
+      "detectedMutations": 2,
+      "exclusiveMutations": 2
+    },
+    {
+      "file": "tests/network.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/proxy-detection.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/query-api.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/query-store.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/risk-admin.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/risk-api.test.ts",
+      "detectedMutations": 0,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/risk-ui.test.ts",
+      "detectedMutations": 3,
+      "exclusiveMutations": 3
+    },
+    {
+      "file": "tests/risk-update.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/risk.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 0
+    },
+    {
+      "file": "tests/theme.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    },
+    {
+      "file": "tests/ui-render.test.ts",
+      "detectedMutations": 1,
+      "exclusiveMutations": 1
+    }
+  ],
+  "pairOverlap": [
+    {
+      "files": [
+        "tests/risk-update.test.ts",
+        "tests/risk.test.ts"
+      ],
+      "mutations": 1
+    }
+  ],
+  "actualVsProjectionMismatches": [],
+  "mutations": [
+    {
+      "mutation": "batch_duplicates",
+      "description": "Batch input retains duplicate targets",
+      "fullFailureFiles": [
+        "tests/batch-format.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "csv_bom",
+      "description": "CSV drops UTF-8 BOM",
+      "fullFailureFiles": [
+        "tests/batch-format.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "csv_longitude",
+      "description": "CSV longitude column displays latitude",
+      "fullFailureFiles": [
+        "tests/batch-format.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/batch-format.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "cli_padding",
+      "description": "CLI label padding loses a column",
+      "fullFailureFiles": [
+        "tests/cli-proxy.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/cli-proxy.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "cli_precision",
+      "description": "CLI latitude loses one decimal place",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "dns_selection",
+      "description": "Domain query selects last resolved address",
+      "fullFailureFiles": [
+        "tests/domain-lookup.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "dns_display",
+      "description": "Resolved-domain display loses canonical lowercase",
+      "fullFailureFiles": [
+        "tests/domain-lookup.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/domain-lookup.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "geoip_coordinates",
+      "description": "GeoIP swaps latitude and longitude in converted data",
+      "fullFailureFiles": [
+        "tests/geoip.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "geoip_postal",
+      "description": "GeoIP drops postal code",
+      "fullFailureFiles": [
+        "tests/geoip.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "geoip_zero_accuracy",
+      "description": "10 km GeoIP accuracy falls into medium",
+      "fullFailureFiles": [
+        "tests/geoip.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/geoip.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "map_zero",
+      "description": "Map hides known equator coordinates",
+      "fullFailureFiles": [
+        "tests/map-types.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/map-types.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "map_dateline",
+      "description": "Date-line camera picks the wrong world copy",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "map_zoom",
+      "description": "High-accuracy map starts one zoom level farther out",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "bgp_limit",
+      "description": "Topology drops two strongest upstream slots",
+      "fullFailureFiles": [
+        "tests/bgp-chart.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/bgp-chart.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "bgp_sort",
+      "description": "BGP power ordering shows weakest first",
+      "fullFailureFiles": [
+        "tests/bgp-explorer.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/bgp-explorer.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "bgp_country_search",
+      "description": "BGP search stops matching country code",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "routing_origin_order",
+      "description": "Routing origin AS display reverses upstream order",
+      "fullFailureFiles": [
+        "tests/network-intel.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "rdap_registered",
+      "description": "RDAP registration time displays last-change time",
+      "fullFailureFiles": [
+        "tests/network-intel.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network-intel.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "network_error_detail",
+      "description": "Network diagnostic drops later connection attempts",
+      "fullFailureFiles": [
+        "tests/network.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/network.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "store_error",
+      "description": "Query UI loses server diagnostic text",
+      "fullFailureFiles": [
+        "tests/query-store.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/query-store.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "store_history_limit",
+      "description": "Query history retains nine entries instead of ten",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "theme_scheme",
+      "description": "Dark theme leaves native controls in light mode",
+      "fullFailureFiles": [
+        "tests/theme.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/theme.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "ui_coordinates",
+      "description": "Result coordinates lose a decimal place",
+      "fullFailureFiles": [
+        "tests/ui-render.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/ui-render.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "ui_country_compare",
+      "description": "Country comparison reverses its display result",
+      "fullFailureFiles": [
+        "tests/risk-ui.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "risk_historical_class",
+      "description": "Synthetic historical match loses its review classification",
+      "fullFailureFiles": [
+        "tests/risk-update.test.ts",
+        "tests/risk.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 2,
+          "failureFiles": [
+            "tests/risk-update.test.ts",
+            "tests/risk.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "risk_coverage",
+      "description": "Coverage marks stale available sources complete",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "risk_evidence_time",
+      "description": "Risk evidence loses specific publication-time label",
+      "fullFailureFiles": [
+        "tests/risk-ui.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "risk_title",
+      "description": "Risk result title drops malicious-record qualifier",
+      "fullFailureFiles": [
+        "tests/risk-ui.test.ts"
+      ],
+      "variants": {
+        "full": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_lookup_format": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_geoip_map": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_bgp_network": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_client_ui": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        },
+        "without_source_static": {
+          "detected": true,
+          "exit": 1,
+          "failedTests": 1,
+          "failureFiles": [
+            "tests/risk-ui.test.ts"
+          ]
+        }
+      }
+    },
+    {
+      "mutation": "risk_source_order",
+      "description": "Risk evidence source display order reverses",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    },
+    {
+      "mutation": "homepage_title",
+      "description": "Homepage metadata title changes",
+      "fullFailureFiles": [],
+      "variants": {
+        "full": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_lookup_format": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_geoip_map": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_bgp_network": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_client_ui": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_risk": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_connection_guard": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        },
+        "without_source_static": {
+          "detected": false,
+          "exit": 0,
+          "failedTests": 0,
+          "failureFiles": []
+        }
+      }
+    }
+  ],
+  "executionTotals": {
+    "tests": 40544,
+    "passed": 40369,
+    "failed": 175,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "verification": {
+    "sourceIntegrity": {
+      "changedPaths": [],
+      "snapshotManifestEntries": 133
+    },
+    "leafFailures": {
+      "originalSuiteRunsAudited": 256,
+      "originalFailureEventTypes": [
+        {
+          "type": "test",
+          "code": "ERR_TEST_FAILURE",
+          "failureType": "testCodeFailure",
+          "events": 175
+        }
+      ],
+      "originalRawProblems": [],
+      "targetedConfirmationRuns": 154,
+      "confirmedAllAssertionFailures": true,
+      "confirmationProblems": []
+    },
+    "targetedAuditNote": "154 separate targeted confirmations repeat each failed file set; these runs are not included in the 256-run ablation matrix.",
+    "survivorObservations": [
+      {
+        "mutation": "cli_precision",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": "坐标  37.7510, -97.8220",
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": "坐标  37.751, -97.8220",
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "map_dateline",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": {
+            "from": {
+              "lat": 0,
+              "lng": 10
+            },
+            "to": {
+              "lat": 0,
+              "lng": 0
+            }
+          },
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": {
+            "from": {
+              "lat": 0,
+              "lng": -350
+            },
+            "to": {
+              "lat": 0,
+              "lng": 0
+            }
+          },
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "map_zoom",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": 13,
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": 12,
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "bgp_country_search",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": 1,
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": 0,
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "store_history_limit",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": 10,
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": 9,
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "risk_coverage",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": "partial",
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": "complete",
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "risk_source_order",
+        "status": "observed_difference",
+        "baseline": {
+          "exit": 0,
+          "value": [
+            "Alpha-source",
+            "Beta-source"
+          ],
+          "stderr": ""
+        },
+        "mutant": {
+          "exit": 0,
+          "value": [
+            "Beta-source",
+            "Alpha-source"
+          ],
+          "stderr": ""
+        }
+      },
+      {
+        "mutation": "homepage_title",
+        "status": "not_runtime_verified",
+        "reason": "Production build cannot fetch Google Fonts and standalone smoke cannot bind a local port; no fresh HTTP observation is available."
+      }
+    ],
+    "driverChecks": {
+      "freshControlOnlySuiteRuns": 8,
+      "freshControlAllVariantsPassed": true,
+      "rejectsNonemptyForeignOutput": true,
+      "rejectsForeignResume": true,
+      "rejectsOutputInsideSource": true
+    },
+    "productionSmoke": {
+      "behavioralContributionMeasured": false,
+      "reason": "Separate baseline worker fresh build failed Google Fonts fetch; standalone smoke cannot bind 127.0.0.1 (EPERM), so its 13 route assertions did not execute."
+    }
+  },
+  "limits": [
+    "Purposive, prespecified 30 one-site behavioral changes, not a random sample of all possible faults.",
+    "No security bypass or vulnerability reproduction mutations. connection_guard has no direct guard mutation; its zero sample detections do not imply its tests are unnecessary.",
+    "File/group unique signal and overlap apply only to this 30-case sample.",
+    "One execution per mutation/variant, plus clean start/end controls and targeted assertion confirmations.",
+    "Source-only static unit-assertion class is empty. Removing it is an actual identical-suite negative control, not deletion of tests.",
+    "Response HTML assertions execute React rendering or HTTP responses; they are not source-text assertions.",
+    "Seven of eight surviving changes have directly observed output differences. Homepage metadata is not exercised by the unit suite and fresh HTTP observation was blocked.",
+    "No performance claim. Recorded durations are diagnostic only."
+  ],
+  "experiment": {
+    "gitHead": "7d528c355e14758e3d3798c0179bc812380e336e",
+    "workingTreeFiles": 133,
+    "manifestSha256": "306b4f9995cce04e65b76dadadaa0a6b791c44ad4c7ea80276bfdbfa229a46c3",
+    "manifestEncoding": "UTF-8 sorted path to SHA-256 JSON with compact separators",
+    "node": "24.18.1",
+    "platform": "darwin-arm64",
+    "testFileConcurrency": 4,
+    "concurrentMutationCopies": 3
+  },
+  "assertionValidation": {
+    "originalSuiteRunsAudited": 256,
+    "originalFailureEventTypes": [
+      {
+        "type": "test",
+        "code": "ERR_TEST_FAILURE",
+        "failureType": "testCodeFailure",
+        "events": 175
+      }
+    ],
+    "originalRawProblems": [],
+    "targetedConfirmationRuns": 154,
+    "confirmedAllAssertionFailures": true,
+    "confirmationProblems": []
+  },
+  "survivorObservations": [
+    {
+      "mutation": "cli_precision",
+      "control": "坐标  37.7510, -97.8220",
+      "mutant": "坐标  37.751, -97.8220"
+    },
+    {
+      "mutation": "map_dateline",
+      "control": {
+        "from": {
+          "lat": 0,
+          "lng": 10
+        },
+        "to": {
+          "lat": 0,
+          "lng": 0
+        }
+      },
+      "mutant": {
+        "from": {
+          "lat": 0,
+          "lng": -350
+        },
+        "to": {
+          "lat": 0,
+          "lng": 0
+        }
+      }
+    },
+    {
+      "mutation": "map_zoom",
+      "control": 13,
+      "mutant": 12
+    },
+    {
+      "mutation": "bgp_country_search",
+      "control": 1,
+      "mutant": 0
+    },
+    {
+      "mutation": "store_history_limit",
+      "control": 10,
+      "mutant": 9
+    },
+    {
+      "mutation": "risk_coverage",
+      "control": "partial",
+      "mutant": "complete"
+    },
+    {
+      "mutation": "risk_source_order",
+      "control": [
+        "Alpha-source",
+        "Beta-source"
+      ],
+      "mutant": [
+        "Beta-source",
+        "Alpha-source"
+      ]
+    }
+  ],
+  "connectionFollowup": {
+    "design": {
+      "control": null,
+      "quota_header": [
+        "lib/api-guard.ts",
+        "headers.set(\"X-RateLimit-Remaining\",",
+        "headers.set(\"X-RateLimit-Available\","
+      ],
+      "probe_list": [
+        "lib/dual-stack.ts",
+        "ipv6: parseList(env.IPV6_PROBE_URLS) ??",
+        "ipv6: parseList(env.IPV6_PROBE_URLS)?.slice(0, 1) ??"
+      ]
+    },
+    "runs": {
+      "control": {
+        "full": {
+          "exit": 0,
+          "totals": [
+            "# tests 181",
+            "# pass 181",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0"
+          ],
+          "failed": []
+        },
+        "without_connection_guard": {
+          "exit": 0,
+          "totals": [
+            "# tests 160",
+            "# pass 160",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0"
+          ],
+          "failed": []
+        }
+      },
+      "quota_header": {
+        "full": {
+          "exit": 1,
+          "totals": [
+            "# tests 181",
+            "# pass 180",
+            "# fail 1",
+            "# cancelled 0",
+            "# skipped 0"
+          ],
+          "failed": [
+            "not ok 2 - requests beyond the limit receive 429 with quota headers; a valid token bypasses the limit"
+          ]
+        },
+        "without_connection_guard": {
+          "exit": 0,
+          "totals": [
+            "# tests 160",
+            "# pass 160",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0"
+          ],
+          "failed": []
+        }
+      },
+      "probe_list": {
+        "full": {
+          "exit": 1,
+          "totals": [
+            "# tests 181",
+            "# pass 180",
+            "# fail 1",
+            "# cancelled 0",
+            "# skipped 0"
+          ],
+          "failed": [
+            "not ok 52 - probe config falls back to public endpoints and accepts self-hosted overrides"
+          ]
+        },
+        "without_connection_guard": {
+          "exit": 0,
+          "totals": [
+            "# tests 160",
+            "# pass 160",
+            "# fail 0",
+            "# cancelled 0",
+            "# skipped 0"
+          ],
+          "failed": []
+        }
+      }
+    }
+  },
+  "productionArtifactFollowup": {
+    "provenance": "Fresh webpack standalone from working source with offline Google Fonts input; two original smoke assertions via the real Next.js in-process request handlers.",
+    "nativeSmokeCases": 13,
+    "nativeSmokeAssertionBodiesExecuted": 0,
+    "selectedSmokeCases": 2,
+    "runs": [
+      {
+        "variant": "control",
+        "suite": "smoke-selected",
+        "exit_code": 0,
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "variant": "control",
+        "suite": "unit",
+        "exit_code": 0,
+        "counts": {
+          "tests": 181,
+          "pass": 181,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "variant": "title",
+        "suite": "smoke-selected",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "pass": 1,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "variant": "title",
+        "suite": "unit",
+        "exit_code": 0,
+        "counts": {
+          "tests": 181,
+          "pass": 181,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "variant": "missing-css",
+        "suite": "smoke-selected",
+        "exit_code": 1,
+        "counts": {
+          "tests": 2,
+          "pass": 1,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "variant": "missing-css",
+        "suite": "unit",
+        "exit_code": 0,
+        "counts": {
+          "tests": 181,
+          "pass": 181,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    ],
+    "requestEvidence": {
+      "control": {
+        "externalAttempts": 0,
+        "requests": [
+          {
+            "url": "/",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 15579
+          },
+          {
+            "url": "/_next/static/css/031e7177ec8d5d7f.css",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/css; charset=UTF-8",
+            "bytes": 72016
+          },
+          {
+            "url": "/",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 15579
+          }
+        ]
+      },
+      "title": {
+        "externalAttempts": 0,
+        "requests": [
+          {
+            "url": "/",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 15592
+          },
+          {
+            "url": "/",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 15592
+          }
+        ]
+      },
+      "missing-css": {
+        "externalAttempts": 0,
+        "requests": [
+          {
+            "url": "/",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 15579
+          },
+          {
+            "url": "/_next/static/css/031e7177ec8d5d7f.css",
+            "method": "GET",
+            "status": 404,
+            "contentType": "text/plain; charset=utf-8",
+            "bytes": 9
+          },
+          {
+            "url": "/",
+            "method": "GET",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 15579
+          }
+        ]
+      }
+    }
+  }
+}

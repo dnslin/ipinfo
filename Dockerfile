@@ -8,6 +8,8 @@ RUN npm install -g pnpm@11.25.0 && pnpm install --frozen-lockfile
 
 # 拷贝全部源码（lib/data 已在 .dockerignore 中排除）
 COPY . .
+RUN test ! -e .env.build-context-probe && test ! -e .next/build-context-probe \
+  && test ! -e data/build-context-probe && test ! -e lib/data/build-context-probe
 
 # 构建 nextjs 产物
 RUN pnpm build

@@ -1,5 +1,6 @@
-// WebRTC 泄露检测：浏览器通过 STUN 收集 ICE 候选地址，srflx 候选就是 WebRTC 看到的公网出口。
-// 如果它不同于网页请求的出口（双栈检测结果），说明代理或 VPN 没有接管 WebRTC 流量。
+import ipaddr from "ipaddr.js";
+import { isValidIP } from "./ip-detection";
+import { canonicalPublicAddress } from "./public-address";
 
 export const DEFAULT_STUN_URLS = ["stun:stun.l.google.com:19302", "stun:stun.cloudflare.com:3478"];
 
@@ -19,7 +20,7 @@ export function parseCandidate(candidate: string): ICECandidateInfo | null {
 }
 
 export interface WebRTCResult {
-  status: "leak" | "consistent" | "no-public" | "unsupported";
+  status: "leak" | "uncompared" | "consistent" | "no-public" | "unsupported";
   publicIPs: string[];
   localIPs: string[];
   // 浏览器用 mDNS 主机名（xxx.local）隐藏了内网地址
@@ -28,16 +29,31 @@ export interface WebRTCResult {
 }
 
 export function classifyWebRTC(candidates: ICECandidateInfo[], knownIPs: (string | null | undefined)[]): WebRTCResult {
-  const known = new Set(knownIPs.filter((ip): ip is string => Boolean(ip)).map((ip) => ip.toLowerCase()));
-  const publicIPs = [...new Set(candidates.filter((item) => item.type === "srflx" || item.type === "prflx").map((item) => item.address.toLowerCase()))];
-  const hosts = candidates.filter((item) => item.type === "host");
-  const localIPs = [...new Set(hosts.map((item) => item.address).filter((address) => !address.endsWith(".local")))];
-  const mdnsHidden = hosts.some((item) => item.address.endsWith(".local"));
-  const leakedIPs = publicIPs.filter((ip) => !known.has(ip));
-  return {
-    status: publicIPs.length === 0 ? "no-public" : leakedIPs.length > 0 ? "leak" : "consistent",
-    publicIPs, localIPs, mdnsHidden, leakedIPs,
-  };
+  const known = new Set(knownIPs.flatMap((ip) => ip ? canonicalPublicAddress(ip) ?? [] : []));
+  const families = new Set([...known].map((ip) => ip.includes(":")));
+  const publicIPs = new Set<string>();
+  const localIPs = new Set<string>();
+  let mdnsHidden = false;
+  for (const { type, address } of candidates) {
+    if (type === "relay") continue;
+    const publicIP = canonicalPublicAddress(address);
+    if (publicIP) publicIPs.add(publicIP);
+    else if (type === "host" && /\.local\.?$/i.test(address)) mdnsHidden = true;
+    else if (type === "host" && isValidIP(address)) {
+      const parsed = ipaddr.process(address);
+      if (["private", "linkLocal", "loopback", "uniqueLocal", "carrierGradeNat", "deprecatedSiteLocal"].includes(parsed.range())) {
+        localIPs.add(parsed.toString());
+      }
+    }
+  }
+  const observed = [...publicIPs];
+  const comparable = observed.filter((ip) => families.has(ip.includes(":")));
+  const leakedIPs = comparable.filter((ip) => !known.has(ip));
+  let status: WebRTCResult["status"] = "consistent";
+  if (!observed.length) status = "no-public";
+  else if (leakedIPs.length) status = "leak";
+  else if (comparable.length < observed.length) status = "uncompared";
+  return { status, publicIPs: observed, localIPs: [...localIPs], mdnsHidden, leakedIPs };
 }
 
 export async function gatherCandidates(stunUrls = DEFAULT_STUN_URLS, timeout = 5000): Promise<ICECandidateInfo[] | null> {

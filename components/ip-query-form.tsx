@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useIPQueryStore } from "@/lib/store";
 import { isValidIP, checkPrivateIP } from "@/lib/ip-detection";
-import { isValidDomain } from "@/lib/domain";
+import { normalizeQueryTarget } from "@/lib/domain";
 import { IPQueryInput } from "@/components/ui/ip-query-input";
 import { toast } from "sonner";
 
@@ -47,8 +47,8 @@ export default function IPQueryForm() {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isLoading) return;
-    const ip = inputValue.trim();
-    if (ip && !isValidIP(ip) && !isValidDomain(ip)) {
+    const ip = normalizeQueryTarget(inputValue) ?? "";
+    if (inputValue.trim() && !ip) {
       reject("无法识别的查询内容", "请输入有效的 IPv4、IPv6 地址或域名");
       return;
     }
@@ -59,6 +59,7 @@ export default function IPQueryForm() {
         return;
       }
     }
+    setInputValue(ip);
     setQuery(ip);
     inputRef.current?.blur();
     await executeQuery(ip || undefined);

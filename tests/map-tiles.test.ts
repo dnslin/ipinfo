@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, mock, test } from "node:test";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { setTimeout } from "node:timers/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { NextRequest } from "next/server";
-import { fetchMapTile } from "../lib/map-tiles";
+import { fetchMapTile, isTileBusy } from "../lib/map-tiles";
 import { GET } from "../app/api/map/[z]/[x]/[y]/route";
 import { MAP_TILE_PROVIDERS } from "../lib/geoip/map-types";
 
@@ -133,7 +133,13 @@ test("tiles without upstream freshness information use the required seven-day ca
   assert.equal(fetchMock.mock.callCount(), 1);
 });
 
-test("the map endpoint returns PNG data and supports browser conditional requests", async () => {
+test("the map endpoint returns PNG, supports HTTP 304, and reports upstream budget exhaustion", async (t) => {
+  const old = process.env.MAP_TILE_UPSTREAM_PER_MINUTE;
+  process.env.MAP_TILE_UPSTREAM_PER_MINUTE = "2";
+  t.after(() => {
+    if (old === undefined) delete process.env.MAP_TILE_UPSTREAM_PER_MINUTE;
+    else process.env.MAP_TILE_UPSTREAM_PER_MINUTE = old;
+  });
   mock.method(globalThis, "fetch", async () => new Response(png, { headers: {
     "content-type": "image/png", "cache-control": "no-store", etag: '"map-route-fixture"',
   } }));
@@ -147,6 +153,11 @@ test("the map endpoint returns PNG data and supports browser conditional request
   }), context);
   assert.equal(unchanged.status, 304);
   assert.equal(await unchanged.text(), "");
+  const busy = await GET(new NextRequest("https://ip.example/api/map/19/524287/524287.png"), context);
+  assert.equal(busy.status, 503);
+  assert.equal(busy.headers.get("cache-control"), "no-store");
+  assert.ok(Number(busy.headers.get("retry-after")) >= 1);
+  assert.equal((await busy.json()).code, "MAP_BUSY");
 });
 
 test("invalid tile coordinates are rejected without an upstream request", async () => {
@@ -157,4 +168,109 @@ test("invalid tile coordinates are rejected without an upstream request", async 
     assert.equal(response.headers.get("cache-control"), "no-store");
   }
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("startup reconciles legacy cache size and concurrent writes fit the on-disk budget", async (t) => {
+  const cacheDir = await directory(t);
+  const old = process.env.MAP_TILE_CACHE_BYTES;
+  process.env.MAP_TILE_CACHE_BYTES = "550";
+  t.after(() => {
+    if (old === undefined) delete process.env.MAP_TILE_CACHE_BYTES;
+    else process.env.MAP_TILE_CACHE_BYTES = old;
+  });
+  for (let i = 0; i < 6; i++) {
+    await writeFile(join(cacheDir, `2-${i}-0.png.json`), "x".repeat(250));
+  }
+  await writeFile(join(cacheDir, "2-0-0.png.json.tmp"), "abandoned");
+  const diskBytes = async () => {
+    const files = await readdir(cacheDir);
+    const sizes = await Promise.all(files.map(file => stat(join(cacheDir, file))));
+    return sizes.reduce((total, file) => total + file.size, 0);
+  };
+  let initialSize = 0;
+  let first = true;
+  mock.method(globalThis, "fetch", async () => {
+    if (first) {
+      first = false;
+      initialSize = await diskBytes();
+    }
+    return new Response(png, { headers: { "content-type": "image/png" } });
+  });
+  await fetchMapTile("4/7/0.png", "https://ip.example/", cacheDir);
+  assert.ok(initialSize <= 550);
+  const tiles = await Promise.all(Array.from({ length: 16 }, (_, i) => fetchMapTile(`6/13/${i}.png`, "https://ip.example/", cacheDir)));
+  assert.ok(tiles.every(tile => tile.body.equals(Buffer.from(png))));
+  assert.ok(await diskBytes() <= 550);
+  assert.ok((await readdir(cacheDir)).every(path => !path.endsWith(".tmp")));
+});
+
+test("a desktop viewport queues distinct misses while hot tiles bypass exhausted upstream slots", async (t) => {
+  const cacheDir = await directory(t);
+  let calls = 0;
+  let active = 0;
+  let peak = 0;
+  let resume!: () => void;
+  let signalFull!: () => void;
+  const full = new Promise<void>(resolve => { signalFull = resolve; });
+  const wait = new Promise<void>(resolve => { resume = resolve; });
+  mock.method(globalThis, "fetch", async () => {
+    calls++;
+    if (calls > 1) {
+      peak = Math.max(peak, ++active);
+      if (active === 8) signalFull();
+      await wait;
+      active--;
+    }
+    return new Response(png, { headers: { "content-type": "image/png" } });
+  });
+  const tile = (i: number) => fetchMapTile(`8/10/${i}.png`, "https://ip.example/", cacheDir);
+  await tile(0);
+  const viewport = Promise.all(Array.from({ length: 32 }, (_, i) => tile(i + 1)));
+  try {
+    await full;
+    assert.deepEqual((await tile(0)).body, Buffer.from(png));
+    assert.equal(calls, 9);
+  } finally {
+    resume();
+  }
+  assert.equal((await viewport).length, 32);
+  assert.equal(peak, 8);
+});
+
+test("tile starts use a finite global minute budget and fresh hits remain available", async (t) => {
+  const cacheDir = await directory(t);
+  const old = process.env.MAP_TILE_UPSTREAM_PER_MINUTE;
+  process.env.MAP_TILE_UPSTREAM_PER_MINUTE = "1";
+  t.after(() => {
+    if (old === undefined) delete process.env.MAP_TILE_UPSTREAM_PER_MINUTE;
+    else process.env.MAP_TILE_UPSTREAM_PER_MINUTE = old;
+  });
+  const request = mock.method(globalThis, "fetch", async () => new Response(png, { headers: { "content-type": "image/png" } }));
+  await fetchMapTile("1/0/0.png", "https://ip.example/", cacheDir);
+  await assert.rejects(fetchMapTile("1/0/1.png", "https://ip.example/", cacheDir), error => isTileBusy(error) && error.retryAfter > 0);
+  await fetchMapTile("1/0/0.png", "https://ip.example/", cacheDir);
+  assert.equal(request.mock.callCount(), 1);
+});
+
+test("a decoded body exactly at the limit is accepted and an oversized stream is cancelled", async (t) => {
+  const cacheDir = await directory(t);
+  let cancelled = false;
+  let exact = true;
+  mock.method(globalThis, "fetch", async () => {
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(1024 * 1024));
+        if (exact) controller.close();
+        else controller.enqueue(new Uint8Array(1));
+      },
+      cancel() { cancelled = true; },
+    });
+    return new Response(body, { headers: { "content-type": "image/png" } });
+  });
+  const accepted = await fetchMapTile("1/0/0.png", "https://ip.example/", cacheDir);
+  assert.equal(accepted.body.length, 1024 * 1024);
+  exact = false;
+  await assert.rejects(fetchMapTile("1/0/1.png", "https://ip.example/", cacheDir), /大小上限/);
+  assert.equal(cancelled, true);
+  assert.deepEqual(await readdir(cacheDir), ["1-0-0.png.json"]);
 });

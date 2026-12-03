@@ -1,6 +1,10 @@
 node_modules
 .git
-.next/cache
+.claude/worktrees
+.next
+**/.env
+**/.env.*
+data
 test
 coverage
 *.log

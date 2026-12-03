@@ -4,13 +4,17 @@ services:
   ipinfo:
     build: .
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       # 将本地的 data 目录挂载到容器的 /app/lib/data
       # 这样数据就会持久化在宿主机上
       - ./data:/app/lib/data
     environment:
       - NODE_ENV=production
+      - CLIENT_IP_HEADER=${CLIENT_IP_HEADER:-}
+      - DNS_SERVERS=${DNS_SERVERS:-}
+      - MAP_TILE_CACHE_BYTES=${MAP_TILE_CACHE_BYTES:-268435456}
+      - MAP_TILE_UPSTREAM_PER_MINUTE=${MAP_TILE_UPSTREAM_PER_MINUTE:-240}
       - HTTP_PROXY=${HTTP_PROXY:-}
       - HTTPS_PROXY=${HTTPS_PROXY:-}
       - NO_PROXY=${NO_PROXY:-localhost,127.0.0.1,::1}
@@ -21,7 +25,7 @@ services:
 #   ipinfo:
 #     build: .
 #     ports:
-#       - "3000:3000"
+#       - "127.0.0.1:3000:3000"
 #     volumes:
 #       - ipinfo_data:/app/lib/data
 #     environment:

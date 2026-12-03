@@ -33,8 +33,7 @@ class DatabaseUpdater {
       this.running = (async () => {
         const results = await databaseDownloader.checkForUpdates();
         if (results.some((result) => result.outcome === "updated")) {
-          await geoIPReader.refresh();
-          globalIPCache.clear();
+          if (await geoIPReader.refreshAfterUpdate()) globalIPCache.clear();
         }
         this.state.lastCheckedAt = new Date().toISOString();
         this.state.lastResults = results;

@@ -11,9 +11,9 @@ async function lookup(request: NextRequest) {
   if (isPrivateIP(ip)) return NextResponse.json({ error: "内网和保留地址没有公网路由与注册信息" }, { status: 400 });
 
   const [ptr, routing, registration] = await Promise.all([
-    settle(reverseLookup(ip)),
-    settle(fetchRouting(ip)),
-    settle(fetchRegistration(ip)),
+    settle("PTR", reverseLookup(ip)),
+    settle("RIPEstat", fetchRouting(ip)),
+    settle("RDAP", fetchRegistration(ip)),
   ]);
   const complete = ptr.ok && routing.ok && !routing.data?.rpkiError && registration.ok;
   return NextResponse.json({ ip, ptr, routing, registration }, {
