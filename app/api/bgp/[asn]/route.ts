@@ -69,7 +69,7 @@ async function getNeighbours(
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: `RIPEstat BGP 服务请求失败（HTTP ${response.status}）` },
+        { error: `RIPEstat BGP 服务请求失败（HTTP ${response.status}）`, code: "UPSTREAM_UNAVAILABLE" },
         { status: response.status === 429 ? 429 : 502 },
       );
     }
@@ -78,7 +78,7 @@ async function getNeighbours(
     const neighbours = payload?.data?.neighbours;
     if (payload?.status !== "ok" || !Array.isArray(neighbours) || !neighbours.every(isRISNeighbour)) {
       return NextResponse.json(
-        { error: "RIPEstat BGP 数据格式错误，无法读取 ASN 邻接观测" },
+        { error: "RIPEstat BGP 数据格式错误，无法读取 ASN 邻接观测", code: "UPSTREAM_INVALID_RESPONSE" },
         { status: 502 },
       );
     }
@@ -140,7 +140,7 @@ async function getNeighbours(
     console.error(`RIPEstat BGP 查询失败（AS${asnNumber}）: ${describeFetchError(error)}`);
     const timedOut = isFetchTimeout(error);
     return NextResponse.json(
-      { error: `${timedOut ? "RIPEstat BGP 请求超时" : "RIPEstat BGP 查询失败"}，请稍后重试（${describeFetchError(error)}）` },
+      { error: `${timedOut ? "RIPEstat BGP 请求超时" : "RIPEstat BGP 查询失败"}，请稍后重试`, code: timedOut ? "UPSTREAM_TIMEOUT" : "UPSTREAM_UNAVAILABLE" },
       { status: timedOut ? 504 : 502 },
     );
   }

@@ -9,6 +9,7 @@ export interface RoutingInfo {
   originAsns: number[];
   rpki: { status: RPKIStatus; roas: { origin: number; prefix: string; maxLength: number }[] } | null;
   rpkiError?: string;
+  rpkiErrorCode?: string;
 }
 
 export interface RegistrationInfo {
@@ -26,7 +27,7 @@ export interface RegistrationInfo {
   link?: string;
 }
 
-export type Section<T> = { ok: true; data: T } | { ok: false; error: string };
+export type Section<T> = { ok: true; data: T } | { ok: false; error: string; code: string };
 
 const RIPESTAT = "https://stat.ripe.net/data";
 const USER_AGENT = "ipinfo (+https://github.com/dnslin/ipinfo)";
@@ -82,7 +83,8 @@ export async function fetchRouting(ip: string): Promise<RoutingInfo | null> {
     const rpki = await cached(`rpki:${key}`, () => getJSON(`${RIPESTAT}/rpki-validation/data.json?resource=AS${routing.originAsns[0]}&prefix=${encodeURIComponent(routing.prefix)}&sourceapp=ipinfo`, 10_000));
     return parseRouting(info, rpki);
   } catch (error) {
-    return { ...routing, rpkiError: describeFetchError(error) };
+    const failure = networkFailure("RPKI", error);
+    return { ...routing, rpkiError: failure.error, rpkiErrorCode: failure.code };
   }
 }
 
@@ -138,11 +140,17 @@ export async function fetchRegistration(ip: string): Promise<RegistrationInfo | 
   return cached(`rdap:${ip}`, async () => parseRegistration(await getJSON(`https://rdap.org/ip/${ip}`, 10_000)));
 }
 
-export async function settle<T>(task: Promise<T>): Promise<Section<T>> {
+function networkFailure(source: string, error: unknown) {
+  console.warn(`${source} 查询失败:`, describeFetchError(error));
+  return isFetchTimeout(error)
+    ? { error: "查询超时，请稍后重试", code: "UPSTREAM_TIMEOUT" }
+    : { error: "查询暂时不可用", code: "UPSTREAM_UNAVAILABLE" };
+}
+
+export async function settle<T>(source: string, task: Promise<T>): Promise<Section<T>> {
   try {
     return { ok: true, data: await task };
   } catch (error) {
-    const detail = describeFetchError(error);
-    return { ok: false, error: isFetchTimeout(error) ? `查询超时（${detail}）` : detail };
+    return { ok: false, ...networkFailure(source, error) };
   }
 }

@@ -22,13 +22,13 @@ export default function BatchQuery() {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const targets = useMemo(() => parseBatchInput(input), [input]);
+  const { targets, invalidLines } = useMemo(() => parseBatchInput(input), [input]);
   const over = targets.length > MAX_BATCH;
   const failed = rows?.filter((row) => !row.ok).length ?? 0;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (loading || targets.length === 0 || over) return;
+    if (loading || targets.length === 0 || over || invalidLines.length > 0) return;
     setLoading(true);
     try {
       const response = await fetch("/api/query", {
@@ -77,7 +77,7 @@ export default function BatchQuery() {
         <div className="batch-heading">
           <Link href="/" className="batch-back"><ArrowLeft />返回单个查询</Link>
           <h1>批量查询</h1>
-          <p>每行一个 IP 地址或域名，也可以用空格或逗号分隔，# 之后的内容会被忽略。一次最多 {MAX_BATCH} 条，重复项只查询一次。</p>
+          <p>每行一个 IP 地址或域名，也可以用空格或逗号分隔。完整网址请单独占一行，只提交主机名。# 之后的内容会被忽略。一次最多 {MAX_BATCH} 条，重复项只查询一次。</p>
         </div>
 
         <form className="batch-form" onSubmit={submit} aria-busy={loading}>
@@ -88,11 +88,11 @@ export default function BatchQuery() {
           />
           <div className="batch-form-foot">
             <p id="batch-count" className="batch-count" data-over={over || undefined}>
-              {targets.length === 0 ? "尚未输入" : `${targets.length} 条${over ? `，超出上限 ${targets.length - MAX_BATCH} 条` : ""}`}
+              {invalidLines.length ? `请检查第 ${invalidLines[0]} 行的查询目标` : targets.length === 0 ? "尚未输入" : `${targets.length} 条${over ? `，超出上限 ${targets.length - MAX_BATCH} 条` : ""}`}
             </p>
             <div className="batch-form-actions">
               {!input && <button type="button" className="id-button" onClick={() => setInput(EXAMPLE)}>填入示例</button>}
-              <button type="submit" className="id-button id-button-primary" disabled={loading || targets.length === 0 || over}>
+              <button type="submit" className="id-button id-button-primary" disabled={loading || targets.length === 0 || over || invalidLines.length > 0}>
                 {loading ? <Loader2 className="animate-spin" /> : <Search />}{loading ? "查询中" : "开始查询"}
               </button>
             </div>

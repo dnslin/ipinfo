@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 
 // 代理检测结果接口
 export interface ProxyDetectionResult {
@@ -35,103 +35,11 @@ export function detectIPVersion(ip: string): "IPv4" | "IPv6" | "invalid" {
   }
 }
 
-/**
- * 从包含多个IP的头部中提取第一个公网IP
- * @param headerValue 头部值，可能包含多个用逗号分隔的IP
- * @returns 第一个有效的公网IP，如果没有则返回null
- */
-function extractPublicIPFromForwardedHeader(
-  headerValue: string
-): string | null {
-  const ips = headerValue.split(",").map((ip) => ip.trim());
-
-  // 首先尝试找到第一个有效的公网IP
-  for (const ip of ips) {
-    const version = detectIPVersion(ip);
-    const isPrivate = isPrivateIP(ip);
-
-    // 优先返回有效的公网IP
-    if (version !== "invalid" && !isPrivate) {
-      return ip;
-    }
-  }
-
-  // 如果没有找到公网IP，返回第一个有效IP（即使是私有的）
-  for (const ip of ips) {
-    if (detectIPVersion(ip) !== "invalid") {
-      return ip;
-    }
-  }
-
-  return null;
-}
-
-/**
- * 获取客户端真实IP地址（增强版）
- * 支持CDN环境下的真实IP检测，包括智能的多IP处理和回退机制
- * @param request NextRequest对象
- * @returns 客户端真实IP地址或null
- */
+// 仅在入口已覆盖该请求头且源站只允许入口连接时配置 CLIENT_IP_HEADER。
 export function getClientIP(request: NextRequest): string | null {
-  // 扩展的CDN头部列表，按优先级排序
-  const headers = [
-    // 最可靠的单IP头部
-    "cf-connecting-ip", // Cloudflare - 最可靠
-    "eo-connecting-ip", // 腾讯云EdgeOne CDN - 从日志中发现
-    "x-real-ip", // Nginx代理常用
-    "true-client-ip", // Akamai, CloudFlare Enterprise
-    "x-client-ip", // Apache mod_remoteip
-
-    // Vercel和其他平台专用
-    "x-vercel-forwarded-for", // Vercel
-    "x-forwarded-for", // 标准头部，但可能包含多个IP
-
-    // 其他常见头部
-    "x-forwarded",
-    "forwarded-for",
-    "forwarded",
-    "x-cluster-client-ip", // 集群环境
-    "x-original-forwarded-for", // 某些代理
-  ];
-
-  // 尝试每个头部
-  for (const headerName of headers) {
-    // 尝试多种大小写组合，因为不同的CDN可能使用不同的大小写
-    const headerVariations = [
-      headerName, // 原始小写
-      headerName.toLowerCase(), // 确保小写
-      headerName
-        .split("-")
-        .map(
-          (part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
-        )
-        .join("-"), // 首字母大写：Eo-Connecting-Ip
-      headerName.toUpperCase(), // 全大写
-    ];
-
-    let headerValue: string | null = null;
-
-    // 尝试所有大小写变体
-    for (const variation of headerVariations) {
-      headerValue = request.headers.get(variation);
-      if (headerValue) {
-        break;
-      }
-    }
-
-    if (!headerValue) {
-      continue;
-    }
-
-    // 处理可能包含多个IP的头部，优先获取公网IP
-    const extractedIP = extractPublicIPFromForwardedHeader(headerValue);
-
-    if (extractedIP && detectIPVersion(extractedIP) !== "invalid") {
-      return extractedIP;
-    }
-  }
-
-  return null;
+  const header = process.env.CLIENT_IP_HEADER?.trim();
+  if (!header || !/^[!#$%&'*+.^_`|~a-zA-Z0-9-]+$/.test(header)) return null;
+  return normalizeIP(request.headers.get(header));
 }
 
 // 验证IP地址格式
@@ -391,8 +299,8 @@ export const IP_DETECTION_SOURCES: IPDetectionSource[] = [
   },
 ];
 
-// 只比较有效公网地址；URL 使用浏览器和 Node 共用的 IPv6 规范化规则。
-export function normalizePublicIP(value: unknown): string | null {
+// 入口身份及浏览器样本共用相同的 IPv6 和映射地址表示。
+export function normalizeIP(value: unknown): string | null {
   if (typeof value !== "string") return null;
   let ip = value.trim();
   const version = detectIPVersion(ip);
@@ -406,7 +314,12 @@ export function normalizePublicIP(value: unknown): string | null {
       ip = [high >> 8, high & 255, low >> 8, low & 255].join(".");
     }
   }
-  return isPrivateIP(ip) ? null : ip;
+  return ip;
+}
+
+export function normalizePublicIP(value: unknown): string | null {
+  const ip = normalizeIP(value);
+  return ip && !isPrivateIP(ip) ? ip : null;
 }
 
 export const PROXY_TYPE_LABELS: Record<ProxyDetectionResult["proxyType"], string> = {

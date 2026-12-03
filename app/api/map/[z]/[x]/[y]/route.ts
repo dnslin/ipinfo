@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchMapTile } from "@/lib/map-tiles";
-import { describeFetchError } from "@/lib/network";
+import { fetchMapTile, isTileBusy } from "@/lib/map-tiles";
+import { describeFetchError, isFetchTimeout } from "@/lib/network";
 
 export async function GET(request: NextRequest, context: { params: Promise<{ z: string; x: string; y: string }> }) {
   const { z, x, y } = await context.params;
@@ -20,9 +20,13 @@ export async function GET(request: NextRequest, context: { params: Promise<{ z: 
       : !condition && headers.has("last-modified") && Date.parse(request.headers.get("if-modified-since") ?? "") >= Date.parse(headers.get("last-modified")!);
     return new Response(notModified ? null : new Uint8Array(body), { status: notModified ? 304 : 200, headers });
   } catch (error) {
-    const detail = describeFetchError(error);
-    console.error(`地图瓦片加载失败（${z}/${x}/${y}）:`, error);
-    const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
-    return NextResponse.json({ error: `地图底图加载失败: ${detail}` }, { status: timedOut ? 504 : 502, headers: { "Cache-Control": "no-store" } });
+    const headers = new Headers({ "Cache-Control": "no-store" });
+    if (isTileBusy(error)) {
+      headers.set("Retry-After", String(error.retryAfter));
+      return NextResponse.json({ error: "地图请求繁忙，请稍后重试", code: "MAP_BUSY" }, { status: 503, headers });
+    }
+    console.error(`地图瓦片加载失败（${z}/${x}/${y}）`, describeFetchError(error));
+    const timedOut = isFetchTimeout(error);
+    return NextResponse.json({ error: "地图底图加载失败", code: timedOut ? "MAP_TIMEOUT" : "MAP_UNAVAILABLE" }, { status: timedOut ? 504 : 502, headers });
   }
 }

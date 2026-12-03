@@ -18,7 +18,7 @@ export function configureOutboundConnections(): void {
  * 单个错误（ECONNREFUSED 等），或依次尝试多个地址时的 AggregateError。
  * 转成一行可读的说明，例如 "fetch failed: ETIMEDOUT 193.0.6.150:443, ENETUNREACH 2001:67c::1:443"。
  */
-export function describeFetchError(error: unknown): string {
+function formatFetchError(error: unknown): string {
   if (!(error instanceof Error)) return String(error);
   const cause = (error as Error & { cause?: unknown }).cause;
   if (!(cause instanceof Error)) return error.message;
@@ -28,6 +28,13 @@ export function describeFetchError(error: unknown): string {
     return attempt.code ? `${attempt.code}${target}` : attempt.message;
   });
   return `${error.message}: ${details.join(", ")}`;
+}
+
+export function describeFetchError(error: unknown): string {
+  return formatFetchError(error)
+    .replace(/(?:https?|socks[45]h?):\/\/[^\s"'<>]+/gi, "[URL]")
+    .replace(/\b(Bearer|Basic)\s+[^\s,;]+/gi, "$1 [redacted]")
+    .replace(/\b((?:access[_-]?)?token|password|api[_-]?key)=([^\s&;]+)/gi, "$1=[redacted]");
 }
 
 // Node 将连接超时放在 fetch 的 cause 或 AggregateError 中，不能只检查最外层的错误名。

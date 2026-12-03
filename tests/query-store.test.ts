@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test } from "node:test";
-import { useIPQueryStore, type IPInfo } from "../lib/store";
+import { readURLQuery, useIPQueryStore, type IPInfo } from "../lib/store";
 
 const ipInfo = (ip: string): IPInfo => ({
   ip,
@@ -185,4 +185,40 @@ test("proxy detection retains the status when the current-connection echo fails"
   const result = useIPQueryStore.getState().ipData?.proxyDetection;
   assert.equal(result?.proxyType, "unknown");
   assert.ok(result?.errors.some((error) => error.includes("HTTP 503")));
+});
+
+test("raw URLs in form submissions and legacy navigation are removed before the API request", async (t) => {
+  let location = new URL("https://app.net/");
+  const history: string[] = [];
+  const record = (_state: unknown, _unused: string, url: URL) => {
+    location = new URL(url);
+    history.push(location.href);
+  };
+  Object.defineProperty(globalThis, "window", { configurable: true, value: {
+    get location() { return location; },
+    history: { replaceState: record, pushState: record },
+  } });
+  t.after(() => { Reflect.deleteProperty(globalThis, "window"); });
+  const requests: string[] = [];
+  mock.method(globalThis, "fetch", async (_path: string, init: RequestInit) => {
+    requests.push(String(init.body));
+    return Response.json(ipInfo("1.1.1.1"));
+  });
+
+  const raw = "https://WWW.Example.net/private-path?signature=fixture-secret#fragment";
+  await useIPQueryStore.getState().executeQuery(raw);
+  assert.equal(location.searchParams.get("q"), "www.example.net");
+  location.searchParams.set("q", raw);
+  const target = readURLQuery();
+  assert.equal(target, "www.example.net");
+  assert.equal(location.searchParams.get("q"), target);
+  await useIPQueryStore.getState().executeQuery(target, { history: false });
+  assert.deepEqual(requests.map((request) => JSON.parse(request).ip), [target, target]);
+  assert.doesNotMatch(history.join(" "), /private-path|fixture-secret|fragment/);
+
+  location.searchParams.set("q", "https://user:fixture-secret@example.net/path");
+  await useIPQueryStore.getState().executeQuery(readURLQuery(), { history: false });
+  assert.equal(requests.length, 2);
+  assert.equal(location.searchParams.has("q"), false);
+  assert.equal(useIPQueryStore.getState().error, "无效的 IP 地址或域名");
 });

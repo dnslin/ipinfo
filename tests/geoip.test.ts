@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtempSync, writeFileSync, truncateSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, renameSync, writeFileSync, truncateSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { City, Asn, Reader } from "@maxmind/geoip2-node";
@@ -214,7 +214,7 @@ function databaseStatuses(validNames: string[]): DatabaseStatus[] {
   }));
 }
 
-test("initialization API reports unavailable databases as a failure and preserves the cause", async (t) => {
+test("initialization API reports unavailable databases as a failure and keeps the cause in logs", async (t) => {
   startupCheckService.reset();
   t.after(() => startupCheckService.reset());
   t.mock.method(databaseDownloader, "checkDatabases", async () => databaseStatuses([]));
@@ -225,7 +225,8 @@ test("initialization API reports unavailable databases as a failure and preserve
   const body = await response.json();
   assert.equal(response.status, 503);
   assert.equal(body.success, false);
-  assert.match(body.error, /upstream HTTP 503/);
+  assert.equal(body.code, "INITIALIZATION_FAILED");
+  assert.doesNotMatch(JSON.stringify(body), /upstream HTTP 503/);
   assert.equal(startupCheckService.getStatus().isReady, false);
 });
 
@@ -344,6 +345,64 @@ test("failed POST initialization preserves usable cached query results", async (
   assert.equal((await initializeDatabase(initRequest())).status, 503);
   assert.deepEqual(await service.queryIPInfo("8.8.8.8"), cached);
   assert.equal(globalIPCache.get("8.8.8.8")?.as?.number, 15169);
+});
+
+test("healthy init reuses all readers and cached queries; an atomic ASN replacement reloads only ASN", async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "ipinfo-file-identity-"));
+  const names = ["GeoLite2-City.mmdb", "GeoLite2-ASN.mmdb", "GeoCN.mmdb"];
+  for (const name of names) writeFileSync(join(directory, name), tinyMMDB);
+  t.mock.method(databaseDownloader, "getDatabasePath", (name: string) => join(directory, name));
+  const downloads = t.mock.method(globalThis, "fetch", async () => { throw new Error("unexpected download"); });
+  const opens = t.mock.method(Reader, "open");
+  const clears = t.mock.method(globalIPCache, "clear");
+  const service = new StartupCheckService();
+  geoIPReader.destroy();
+  t.after(() => { geoIPReader.destroy(); rmSync(directory, { recursive: true, force: true }); });
+
+  await service.performStartupCheck();
+  assert.deepEqual(geoIPReader.loaded(), { city: true, asn: true, geocn: true });
+  assert.equal(opens.mock.callCount(), 2);
+  assert.equal(clears.mock.callCount(), 1);
+  await service.performStartupCheck();
+  assert.equal(opens.mock.callCount(), 2);
+  assert.equal(clears.mock.callCount(), 1);
+
+  writeFileSync(join(directory, "new.mmdb"), tinyMMDB);
+  renameSync(join(directory, "new.mmdb"), join(directory, names[1]));
+  await service.performStartupCheck();
+  assert.deepEqual(opens.mock.calls.map(({ arguments: args }) => args[0]), [names[0], names[1], names[1]].map((name) => join(directory, name)));
+  assert.equal(clears.mock.callCount(), 2);
+  assert.equal(downloads.mock.callCount(), 0);
+});
+
+test("MMDB stream and startup validation share a byte budget; a failed update leaves the last file intact", async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "ipinfo-mmdb-budget-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const city = "GeoLite2-City.mmdb";
+  const file = join(directory, city);
+  writeFileSync(file, tinyMMDB);
+  const small = new DatabaseDownloader(directory, {
+    [city]: tinyMMDB.length, "GeoLite2-ASN.mmdb": tinyMMDB.length, "GeoCN.mmdb": tinyMMDB.length,
+  });
+  let extra = true;
+  t.mock.method(globalThis, "fetch", async (url: string, init?: RequestInit) => {
+    if (init?.method === "HEAD") return new Response(null, { status: 302, headers: { location: url.replace("latest/download", "download/v2") } });
+    return new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(tinyMMDB);
+        if (extra) controller.enqueue(new Uint8Array([0]));
+        controller.close();
+      },
+    }));
+  });
+  assert.equal((await small.checkForUpdates())[0].outcome, "failed");
+  assert.deepEqual(readFileSync(file), tinyMMDB);
+  assert.equal(existsSync(file + ".partial"), false);
+  extra = false;
+  assert.equal((await small.checkForUpdates())[0].outcome, "updated");
+  assert.ok((await small.checkDatabases())[0].isValid);
+  truncateSync(file, tinyMMDB.length + 1);
+  assert.equal((await small.checkDatabases())[0].isValid, false);
 });
 
 // Official MaxMind binary fixture (1141 bytes), kept inline for offline tests.

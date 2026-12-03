@@ -44,17 +44,39 @@ test("APNIC records without a registrant fall back to the description remark", (
 
 test("ICE candidates are parsed and a public address that differs from the page's exit is a leak", () => {
   const candidates = [
-    "candidate:842163049 1 udp 1677729535 203.0.113.7 61234 typ srflx raddr 0.0.0.0 rport 0 generation 0",
+    "candidate:842163049 1 udp 1677729535 1.1.1.1 61234 typ srflx raddr 0.0.0.0 rport 0 generation 0",
     "candidate:1 1 udp 2122260223 4b8e1c6a-1111-2222-3333-444455556666.local 54400 typ host generation 0",
     "candidate:2 1 udp 2122260223 192.168.1.20 54401 typ host",
     "not a candidate",
   ].map(parseCandidate).filter((item) => item !== null);
   assert.equal(candidates.length, 3);
-  const leak = classifyWebRTC(candidates, ["198.51.100.1", null]);
+  const leak = classifyWebRTC(candidates, ["8.8.8.8", null]);
   assert.equal(leak.status, "leak");
-  assert.deepEqual(leak.leakedIPs, ["203.0.113.7"]);
+  assert.deepEqual(leak.leakedIPs, ["1.1.1.1"]);
   assert.deepEqual(leak.localIPs, ["192.168.1.20"]);
   assert.equal(leak.mdnsHidden, true);
-  assert.equal(classifyWebRTC(candidates, ["203.0.113.7"]).status, "consistent");
-  assert.equal(classifyWebRTC([], ["203.0.113.7"]).status, "no-public");
+  assert.equal(classifyWebRTC(candidates, ["1.1.1.1"]).status, "consistent");
+  assert.equal(classifyWebRTC([], ["1.1.1.1"]).status, "no-public");
+});
+
+test("a public IPv6 host is compared only to observed IPv6 exits", () => {
+  const candidates = [{ type: "host", address: "2606:4700::1111" }] as const;
+  const classify = (...known: string[]) => classifyWebRTC([...candidates], known);
+  assert.equal(classify("2606:4700:0000:0:0:0:0:1111").status, "consistent");
+  assert.deepEqual(classify("2606:4700::2222").leakedIPs, ["2606:4700::1111"]);
+  assert.equal(classify("1.1.1.1").status, "uncompared");
+  assert.equal(classify().status, "uncompared");
+});
+
+test("relay, mDNS, reserved and private candidates do not identify a public exit", () => {
+  const result = classifyWebRTC([
+    { type: "host", address: "Hidden.LOCAL" }, { type: "relay", address: "1.1.1.1" },
+    { type: "srflx", address: "::ffff:192.168.1.3" }, { type: "host", address: "2001:db8::7" },
+    { type: "prflx", address: "203.0.113.7" }, { type: "host", address: "ff02::1" },
+  ], ["1.1.1.1"]);
+  assert.equal(result.status, "no-public");
+  assert.deepEqual(result.publicIPs, []);
+  assert.deepEqual(result.localIPs, []);
+  assert.equal(result.mdnsHidden, true);
+  assert.equal(classifyWebRTC([{ type: "host", address: "::ffff:1.1.1.1" }], ["1.1.1.1"]).status, "consistent");
 });

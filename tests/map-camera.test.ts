@@ -51,3 +51,11 @@ test("initial placement and reduced motion use the target immediately without a 
   assert.deepEqual(view.center(), { lat: 40, lng: -74 });
   assert.equal(view.flight(), undefined);
 });
+
+test("short westward movement starts in the current world copy", () => {
+  const view = camera([0, 10], 1_100_000);
+  const target = { lat: 0, lng: 0 };
+  moveMapCamera(view.map, target, 9, true);
+  assert.equal(view.flight()?.from.lng, 10);
+  assert.equal(view.flight()?.to, target);
+});

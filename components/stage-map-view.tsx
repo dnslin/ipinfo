@@ -34,7 +34,8 @@ function Frame({ center, zoom, wide }: { center: LatLngTuple; zoom: number; wide
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     moveMapCamera(map, target, zoom, placed.current && !reduceMotion);
     placed.current = true;
-    return () => { map.stop(); };
+    // setView/flyTo 会停止前一次动画；卸载由 MapContainer 的 remove 负责。
+    // 父组件先销毁地图，子 effect 清理时再调用 stop 会访问已删除的 map pane。
   }, [map, center, zoom, wide]);
   return null;
 }

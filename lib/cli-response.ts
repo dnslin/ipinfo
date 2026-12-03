@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getClientIP } from "./ip-detection";
-import { LookupError, lookupTarget } from "./lookup";
+import { publicLookupError, lookupTarget } from "./lookup";
 import { formatText } from "./cli-format";
 import { guardRequest, withHeaders } from "./api-guard";
 
@@ -34,8 +34,7 @@ export async function cliResponse(request: NextRequest, format: CLIFormat, query
       ? withHeaders(NextResponse.json(data, { headers: { "Cache-Control": "private, no-store" } }), guard)
       : text(formatText(data), 200, guard);
   } catch (error) {
-    const status = error instanceof LookupError ? error.status : 500;
-    const message = error instanceof Error ? error.message : "查询失败";
-    return format === "json" ? withHeaders(NextResponse.json({ error: message }, { status }), guard) : text(`错误: ${message}\n`, status, guard);
+    const { status, message, code } = publicLookupError(error);
+    return format === "json" ? withHeaders(NextResponse.json({ error: message, code }, { status }), guard) : text(`错误: ${message}\n`, status, guard);
   }
 }

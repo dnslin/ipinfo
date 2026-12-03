@@ -2,16 +2,18 @@ import { Radio } from "lucide-react";
 import type { WebRTCResult } from "@/lib/webrtc";
 
 const VERDICTS: Record<WebRTCResult["status"], { text: string; warn?: boolean }> = {
-  leak: { text: "检测到泄露", warn: true },
+  leak: { text: "发现出口差异", warn: true },
+  uncompared: { text: "发现公网地址，缺少同协议出口参照" },
   consistent: { text: "与网页出口一致" },
-  "no-public": { text: "未暴露公网地址" },
+  "no-public": { text: "未观察到公网地址" },
   unsupported: { text: "浏览器不支持 WebRTC" },
 };
 
 const EXPLANATIONS: Record<WebRTCResult["status"], string> = {
-  leak: "WebRTC 通过 STUN 看到的公网地址与网页请求的出口不同，代理或 VPN 没有接管 WebRTC 流量，网站可以借此获得你的真实地址。",
+  leak: "WebRTC 提供了与同协议网页出口不同的公网地址。",
+  uncompared: "部分公网地址缺少同协议的网页出口，暂时无法完成比较。",
   consistent: "WebRTC 看到的公网地址与网页请求的出口相同，没有额外暴露地址。",
-  "no-public": "STUN 请求没有返回公网地址，可能是浏览器或扩展禁用了 WebRTC，或网络屏蔽了 STUN。",
+  "no-public": "本次检测未收集到可识别的公网候选地址。",
   unsupported: "当前浏览器没有提供 RTCPeerConnection，无法通过 WebRTC 获取地址。",
 };
 
@@ -26,7 +28,7 @@ export function WebRTCSummary({ result }: { result: WebRTCResult }) {
       </div>
       <dl className="proxy-sources">
         <div><dt>WebRTC 公网地址</dt><dd className="font-mono">{result.publicIPs.join(", ") || "未获取"}</dd></div>
-        <div><dt>未被代理的地址</dt><dd className="font-mono">{result.leakedIPs.join(", ") || "无"}</dd></div>
+        <div><dt>与网页出口不同的地址</dt><dd className="font-mono">{result.leakedIPs.join(", ") || "无"}</dd></div>
         <div><dt>本机内网地址</dt><dd className="font-mono">{local}</dd></div>
       </dl>
       <p className="proxy-meta">{EXPLANATIONS[result.status]}</p>

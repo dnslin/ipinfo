@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { isValidIP } from "@/lib/ip-detection";
-import { normalizeDomain } from "@/lib/domain";
+import { normalizeQueryTarget } from "@/lib/domain";
 import { isCLIRequest } from "@/lib/cli-format";
 
 // 看起来像文件的路径不当作域名，例如 /robots.txt。
@@ -14,8 +13,7 @@ function lookupTarget(segment: string): string | null {
   } catch {
     return null;
   }
-  if (isValidIP(value)) return value;
-  return !FILE_EXTENSION.test(value) && normalizeDomain(value) ? value : null;
+  return FILE_EXTENSION.test(value) ? null : normalizeQueryTarget(value);
 }
 
 /**
@@ -61,7 +59,9 @@ export function proxy(request: NextRequest) {
   // 安全相关头
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  // Legacy query links can contain a full URL until the client cleans history.
+  const queryLink = (url.pathname === "/" && url.searchParams.has("q")) || response.headers.has("location");
+  response.headers.set("Referrer-Policy", queryLink ? "no-referrer" : "strict-origin-when-cross-origin");
   response.headers.set(
     "Permissions-Policy",
     "geolocation=(), microphone=(), camera=()"

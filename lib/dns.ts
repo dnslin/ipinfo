@@ -1,5 +1,6 @@
 import { Resolver } from "node:dns/promises";
-import { isPrivateIP } from "./ip-detection";
+import { describeFetchError } from "./network";
+import { canonicalPublicAddress } from "./public-address";
 import { normalizeDomain } from "./domain";
 
 export interface DomainResolution {
@@ -8,7 +9,7 @@ export interface DomainResolution {
 }
 
 export class DomainResolveError extends Error {
-  constructor(message: string, readonly code: "INVALID_DOMAIN" | "NOT_FOUND" | "PRIVATE_ONLY" | "DNS_FAILED") {
+  constructor(message: string, readonly code: "INVALID_DOMAIN" | "NOT_FOUND" | "DNS_FAILED") {
     super(message);
     this.name = "DomainResolveError";
   }
@@ -21,13 +22,16 @@ const ptrCache = new Map<string, { value: string[]; expires: number }>();
 function createResolver() {
   const resolver = new Resolver({ timeout: 2500, tries: 2 });
   const servers = process.env.DNS_SERVERS?.split(",").map((server) => server.trim()).filter(Boolean);
-  if (servers?.length) resolver.setServers(servers);
+  if (servers?.length) {
+    try { resolver.setServers(servers); }
+    catch { throw new DomainResolveError("公共 DNS 解析器配置无效", "DNS_FAILED"); }
+  } else if (process.env.NODE_ENV === "production") {
+    throw new DomainResolveError("公共 DNS 解析器尚未配置", "DNS_FAILED");
+  }
   return resolver;
 }
 
-// 除内网地址外，基准测试与文档保留段也不是真实解析结果（常见于代理软件的 fake-ip 模式）。
-const NON_GLOBAL = [/^198\.1[89]\./, /^192\.0\.2\./, /^198\.51\.100\./, /^203\.0\.113\./, /^2001:2:0?:/i, /^2001:db8:/i];
-export const isGlobalAddress = (address: string) => !isPrivateIP(address) && !NON_GLOBAL.some((pattern) => pattern.test(address));
+export const isGlobalAddress = (address: string) => canonicalPublicAddress(address) !== null;
 
 const missing = (error: unknown) => {
   const code = (error as NodeJS.ErrnoException | undefined)?.code;
@@ -46,13 +50,16 @@ export async function resolveDomain(input: string): Promise<DomainResolution> {
   const resolver = createResolver();
   const [v4, v6] = await Promise.allSettled([resolver.resolve4(domain), resolver.resolve6(domain)]);
   const failures = [v4, v6].filter((result): result is PromiseRejectedResult => result.status === "rejected");
-  if (failures.length === 2 && !failures.every((failure) => missing(failure.reason))) {
-    throw new DomainResolveError(`域名 ${domain} 解析失败，请稍后重试`, "DNS_FAILED");
-  }
   const all = [v4, v6].flatMap((result) => result.status === "fulfilled" ? result.value : []);
-  if (all.length === 0) throw new DomainResolveError(`域名 ${domain} 没有 A 或 AAAA 记录`, "NOT_FOUND");
   const addresses = [...new Set(all)].filter(isGlobalAddress);
-  if (addresses.length === 0) throw new DomainResolveError(`域名 ${domain} 只解析到内网或保留地址`, "PRIVATE_ONLY");
+  if (!addresses.length) {
+    const failed = failures.find((failure) => !missing(failure.reason));
+    if (failed) {
+      console.warn("公共 DNS 解析失败:", describeFetchError(failed.reason));
+      throw new DomainResolveError("公共 DNS 解析失败，请稍后重试", "DNS_FAILED");
+    }
+    throw new DomainResolveError("没有可用的公网 DNS 记录", "NOT_FOUND");
+  }
 
   const value = { domain, addresses };
   cache.set(domain, { value, expires: Date.now() + TTL });

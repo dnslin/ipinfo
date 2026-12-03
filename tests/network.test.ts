@@ -32,3 +32,8 @@ test("connection timeouts retain their classification through fetch's nested cau
   assert.equal(isFetchTimeout(unreachable), false);
   assert.equal(isFetchTimeout(new Error("HTTP 503")), false);
 });
+
+test("network diagnostics omit URLs, authentication headers and token assignments", () => {
+  const message = describeFetchError(new Error("https://user:fixture-one@proxy.example/private?x=1 Bearer fixture-two token=fixture-three"));
+  assert.doesNotMatch(message, /fixture|proxy.example|private/);
+});

@@ -4,21 +4,28 @@ import { Reader as MMDBReader } from "mmdb-lib";
 import { readFileSync } from "node:fs";
 import { type GeoCNResult, type RawQueryResult, GeoIPError } from "./types";
 import { isValidIP } from "../ip-detection";
-import { databaseDownloader } from "./downloader";
+import { databaseDownloader, fileIdentity } from "./downloader";
 
 export class GeoIPReader {
   private cityReader: ReaderModel | null = null;
   private asnReader: ReaderModel | null = null;
   private geocnReader: MMDBReader<Record<string, unknown>> | null = null;
-  private initializing: Promise<void> | null = null;
+  private initializing: Promise<boolean> | null = null;
+  private readonly openedFiles = new Map<string, string>();
 
-  initialize(): Promise<void> {
-    if (this.initializing) return this.initializing;
-    if (this.cityReader) return Promise.resolve();
-    return this.refresh();
+  async initialize(): Promise<void> {
+    if (this.initializing) await this.initializing;
+    else if (!this.cityReader) await this.refresh();
   }
 
-  refresh(): Promise<void> {
+  async refreshAfterUpdate(): Promise<boolean> {
+    // An init that began before the rename may still be opening the previous files.
+    const previousChange = await this.initializing?.catch(() => false);
+    const changed = await this.refresh();
+    return changed || Boolean(previousChange);
+  }
+
+  refresh(): Promise<boolean> {
     if (!this.initializing) {
       this.initializing = this.openDatabases().finally(() => {
         this.initializing = null;
@@ -27,22 +34,27 @@ export class GeoIPReader {
     return this.initializing;
   }
 
-  private async openDatabases(): Promise<void> {
+  private async openDatabases(): Promise<boolean> {
     const statuses = await databaseDownloader.downloadMissingDatabases();
-    this.cityReader = await Reader.open(databaseDownloader.getDatabasePath("GeoLite2-City.mmdb"));
-
-    for (const status of statuses.filter((database) => database.isValid && database.name !== "GeoLite2-City.mmdb")) {
+    let changed = false;
+    for (const status of statuses) {
+      if (!status.isValid) continue;
+      const key = status[fileIdentity] ?? `${status.size}:${status.lastModified?.getTime()}`;
+      if (this.openedFiles.get(status.name) === key) continue;
       const filepath = databaseDownloader.getDatabasePath(status.name);
       try {
-        if (status.name === "GeoLite2-ASN.mmdb") {
-          this.asnReader = await Reader.open(filepath);
-        } else if (status.name === "GeoCN.mmdb") {
-          this.geocnReader = new MMDBReader<Record<string, unknown>>(readFileSync(filepath));
-        }
+        if (status.name === "GeoLite2-City.mmdb") this.cityReader = await Reader.open(filepath);
+        else if (status.name === "GeoLite2-ASN.mmdb") this.asnReader = await Reader.open(filepath);
+        else if (status.name === "GeoCN.mmdb") this.geocnReader = new MMDBReader<Record<string, unknown>>(readFileSync(filepath));
+        else continue;
+        this.openedFiles.set(status.name, key);
+        changed = true;
       } catch (error) {
+        if (status.name === "GeoLite2-City.mmdb") throw error;
         console.warn(`补充数据库 ${filepath} 无法读取:`, error);
       }
     }
+    return changed;
   }
 
   async queryIP(ip: string): Promise<RawQueryResult[]> {
@@ -93,6 +105,7 @@ export class GeoIPReader {
   }
 
   destroy(): void {
+    this.openedFiles.clear();
     this.cityReader = null;
     this.asnReader = null;
     this.geocnReader = null;

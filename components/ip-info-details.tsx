@@ -126,6 +126,10 @@ export function LocationDetails({ data }: { data: IPInfo }) {
 
 export function NetworkDetails({ data, sourceName }: { data: IPInfo; sourceName: string }) {
   const coordinateSource = data.location.source;
+  const located = data.countryCode?.toUpperCase();
+  const registered = data.registered_country?.code.toUpperCase();
+  const countryAvailable = (code: string | undefined) => Boolean(code && /^[A-Z]{2}$/.test(code) && !["XX", "ZZ"].includes(code));
+  const canCompare = countryAvailable(located) && countryAvailable(registered);
   return (
     <section className="detail-section" aria-labelledby="network-title">
       <h2 id="network-title">网络与注册</h2>
@@ -135,6 +139,10 @@ export function NetworkDetails({ data, sourceName }: { data: IPInfo; sourceName:
         {data.type && <Row label="网络类型">{data.type}</Row>}
         {data.net && <Row label="网络段" mono>{data.net}</Row>}
         {data.registered_country && <Row label="注册国家">{data.registered_country.name} <span className="font-mono text-xs text-[rgb(var(--color-text-muted))]">{data.registered_country.code}</span></Row>}
+        {data.source !== "Local" && <Row label="国家对比">
+          {canCompare ? located === registered ? "一致" : "不一致" : "数据不足"}
+          <span className="intel-note intel-muted">{canCompare ? "仅比较注册国家与定位国家，不代表网络用途或风险。" : "缺少有效的注册或定位国家，暂无法对比。"}</span>
+        </Row>}
         <Row label="数据来源">地区 · {sourceName}{data.source !== "Local" && <>，坐标 · {coordinateSource ?? "未提供"}</>}</Row>
       </dl>
       {data.source === "GeoCN" && coordinateSource === "MaxMind" && <p className="detail-note">地区与坐标来自不同数据库，地图按 MaxMind 估算坐标展示。</p>}

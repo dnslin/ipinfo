@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { startupCheckService } from "@/lib/geoip/startup-check";
 import { databaseUpdater } from "@/lib/geoip/updater";
+import { riskDatabase } from "@/lib/risk/database";
 import { configuredToken, guardRequest, requireToken, withHeaders } from "@/lib/api-guard";
+
+import { publicRiskSource, publicStartup, publicUpdate, publicUpdateState } from "@/lib/public-data-status";
+import { describeFetchError } from "@/lib/network";
 
 export async function GET() {
   try {
     await startupCheckService.checkDatabases();
-    return NextResponse.json({ success: true, data: { ...startupCheckService.getStatus(), update: databaseUpdater.getState() } });
+    return NextResponse.json({ success: true, data: { ...publicStartup(startupCheckService.getStatus()), update: publicUpdateState(databaseUpdater.getState()), risk: { sources: riskDatabase.getStatus().map(publicRiskSource) } } });
   } catch (error) {
-    console.error("获取数据库状态失败:", error);
-    return NextResponse.json({ success: false, error: error instanceof Error ? error.message : "获取数据库状态失败" }, { status: 500 });
+    console.error("获取数据库状态失败:", describeFetchError(error));
+    return NextResponse.json({ success: false, error: "获取数据库状态失败", code: "STATUS_FAILED" }, { status: 500 });
   }
 }
 
@@ -27,28 +31,34 @@ export async function POST(request: NextRequest) {
 
   if (update) {
     try {
-      const results = await databaseUpdater.run();
+      const [results, riskResults] = await Promise.all([databaseUpdater.run(), riskDatabase.update("force")]);
       await startupCheckService.checkDatabases();
-      return withHeaders(NextResponse.json({ success: results.every((result) => result.outcome !== "failed"), data: { results, ...startupCheckService.getStatus() } }), guard);
+      return withHeaders(NextResponse.json({
+        success: [...results, ...riskResults].every((result) => result.outcome !== "failed"),
+        data: { results: results.map(publicUpdate), riskResults: riskResults.map(publicUpdate), ...publicStartup(startupCheckService.getStatus()), risk: { sources: riskDatabase.getStatus().map(publicRiskSource) } },
+      }), guard);
     } catch (error) {
-      return withHeaders(NextResponse.json({ success: false, error: error instanceof Error ? error.message : "数据库更新失败" }, { status: 500 }), guard);
+      console.error("数据库更新失败:", describeFetchError(error));
+      return withHeaders(NextResponse.json({ success: false, error: "数据库更新失败", code: "UPDATE_FAILED" }, { status: 500 }), guard);
     }
   }
 
   try {
-    await startupCheckService.performStartupCheck();
+    const [, riskResults] = await Promise.all([startupCheckService.performStartupCheck(), riskDatabase.update("missing")]);
     const status = startupCheckService.getStatus();
+    const riskSources = riskDatabase.getStatus().map(publicRiskSource);
+    const complete = status.isReady && riskSources.every((source) => source.available && source.freshness === "fresh" && !source.error);
     return withHeaders(NextResponse.json({
       success: status.canQuery,
-      message: status.isReady ? "数据库初始化完成" : "基础查询已可用，部分补充数据库不可用",
-      data: status,
+      message: complete ? "数据库初始化完成" : "基础查询已可用，部分补充数据库或风险来源不可用",
+      data: { ...publicStartup(status), riskResults: riskResults.map(publicUpdate), risk: { sources: riskSources } },
     }), guard);
   } catch (error) {
-    console.error("数据库初始化失败:", error);
+    console.error("数据库初始化失败:", describeFetchError(error));
     return withHeaders(NextResponse.json({
       success: false,
-      error: error instanceof Error ? error.message : "数据库初始化失败",
-      data: startupCheckService.getStatus(),
+      error: "数据库初始化失败", code: "INITIALIZATION_FAILED",
+      data: publicStartup(startupCheckService.getStatus()),
     }, { status: 503 }), guard);
   }
 }

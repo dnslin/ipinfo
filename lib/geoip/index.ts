@@ -55,8 +55,6 @@ export class GeoIPService {
 
       return mergedResult;
     } catch (error) {
-      console.error("IP查询失败:", error);
-
       // 如果查询失败，返回基础信息
       if (error instanceof GeoIPError) {
         throw error;

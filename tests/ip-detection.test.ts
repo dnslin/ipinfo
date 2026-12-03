@@ -21,7 +21,20 @@ test("IP validation rejects ambiguous IPv4 and malformed IPv6 literals", () => {
   assert.equal(detectIPVersion("::ffff:8.8.8.8"), "IPv6");
 });
 
-test("the server's URL hostname is not mistaken for a visitor IP", () => {
-  assert.equal(getClientIP(new NextRequest("https://8.8.8.8/api/query")), null);
-  assert.equal(getClientIP(new NextRequest("https://example.test/api/query", { headers: { "X-Forwarded-For": "8.8.8.8, 192.168.1.1" } })), "8.8.8.8");
+test("the echo uses one configured single-address header", (t) => {
+  const env = { ...process.env };
+  delete env.CLIENT_IP_HEADER;
+  t.mock.property(process, "env", env);
+  const from = (headers: Record<string, string>) =>
+    getClientIP(new NextRequest("https://8.8.8.8/api/ip", { headers }));
+  const supplied = { "CF-Connecting-IP": "1.1.1.1", "X-Forwarded-For": "7.7.7.7", "X-Real-IP": "10.0.0.1" };
+
+  assert.equal(from(supplied), null);
+  process.env.CLIENT_IP_HEADER = "X-Real-IP";
+  assert.equal(from({}), null);
+  assert.equal(from(supplied), "10.0.0.1");
+  assert.equal(from({ ...supplied, "X-Real-IP": "1.1.1.1, 10.0.0.1" }), null);
+  assert.equal(from({ ...supplied, "X-Real-IP": "1.1.1.1:1234" }), null);
+  process.env.CLIENT_IP_HEADER = "bad field";
+  assert.equal(from(supplied), null);
 });

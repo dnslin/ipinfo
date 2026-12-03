@@ -8,6 +8,9 @@ on:
     branches: [master, main, develop]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
@@ -18,17 +21,38 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # 版本取自 package.json 的 packageManager
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - name: Record dependency advisories
+        shell: bash
+        run: |
+          for scope in prod dev; do
+            report="$RUNNER_TEMP/pnpm-audit-$scope.json"
+            pnpm audit "--$scope" --json > "$report" || true
+            node -e '
+              const [scope, path] = process.argv.slice(1);
+              const report = require(path);
+              if (!report.metadata?.vulnerabilities) throw new Error("Registry audit unavailable: " + scope);
+              console.log(scope, report.metadata.vulnerabilities);
+              for (const advisory of Object.values(report.advisories ?? {})) {
+                console.log(advisory.module_name, advisory.severity, advisory.url, "patched:", advisory.patched_versions);
+              }
+              for (const vulnerability of Object.values(report.vulnerabilities ?? {})) {
+                for (const advisory of vulnerability.via.filter(item => typeof item === "object")) {
+                  console.log(vulnerability.name, advisory.severity, advisory.url, "affected:", advisory.range);
+                }
+              }
+            ' "$scope" "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test:unit
@@ -42,21 +66,13 @@ jobs:
       packages: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: docker/setup-buildx-action@v3
-
-      - name: Log in to GitHub Container Registry
-        if: github.event_name != 'pull_request'
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       - name: Extract metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
@@ -67,30 +83,66 @@ jobs:
             type=semver,pattern={{major}}
             type=raw,value=latest,enable={{is_default_branch}}
 
-      - name: Build and push
-        uses: docker/build-push-action@v6
+      - name: Add harmless build-context probes
+        run: |
+          mkdir -p .next data lib/data
+          touch .env.build-context-probe .next/build-context-probe data/build-context-probe lib/data/build-context-probe
+
+      - name: Build local test image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: .
           platforms: linux/amd64
-          # PR 只验证镜像能构建，不推送
-          push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ steps.meta.outputs.tags }}
+          load: true
+          push: false
+          tags: ipinfo-smoke:local
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Job summary
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: Smoke test the release image
+        env:
+          SMOKE_BASE_URL: http://127.0.0.1:3000
+        run: |
+          docker run --rm --entrypoint sh ipinfo-smoke:local -ec '
+            test ! -e .env.build-context-probe
+            test ! -e .next/build-context-probe
+            test ! -e data/build-context-probe
+            test ! -e lib/data/build-context-probe
+          '
+          image_id=$(docker image inspect ipinfo-smoke:local --format '{{.Id}}')
+          echo "Tested image: \`$image_id\`" >> "$GITHUB_STEP_SUMMARY"
+          container=$(docker run -d -p 127.0.0.1:3000:3000 \
+            -e CLIENT_IP_HEADER=x-real-ip -e GEOIP_PRELOAD=0 \
+            -e GEOIP_UPDATE_INTERVAL=0 -e RISK_AUTO_UPDATE=0 "$image_id")
+          trap 'docker logs "$container"; docker rm -fv "$container" >/dev/null' EXIT
+          curl --fail --silent --show-error --output /dev/null --max-time 4 \
+            --retry 20 --retry-delay 1 --retry-max-time 45 --retry-all-errors "$SMOKE_BASE_URL/api/init"
+          node --test tests/smoke.test.mjs
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push tested image
         if: github.event_name != 'pull_request'
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
         run: |
-          {
-            echo "### Docker image"
-            echo
-            echo "| Tag |"
-            echo "| --- |"
-            printf '%s\n' "$TAGS" | sed 's/.*/| `&` |/'
-          } >> "$GITHUB_STEP_SUMMARY"
+          image_id=$(docker image inspect ipinfo-smoke:local --format '{{.Id}}')
+          while IFS= read -r tag; do
+            docker tag "$image_id" "$tag"
+            docker push "$tag"
+            echo "- $tag" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$TAGS"
 
   release:
     name: GitHub Release
@@ -101,7 +153,7 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
@@ -111,7 +163,7 @@ jobs:
       - name: Generate release notes
         run: .github/scripts/release-notes.sh "$GITHUB_REF_NAME" "$GITHUB_REPOSITORY" "$REGISTRY/$IMAGE_NAME" > RELEASE_NOTES.md
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           name: ${{ github.ref_name }}
           body_path: RELEASE_NOTES.md

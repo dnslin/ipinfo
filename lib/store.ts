@@ -1,3 +1,4 @@
+import { normalizeQueryTarget } from "./domain";
 import { create } from "zustand";
 import { toast } from "sonner";
 import { ProxyDetectionResult, PROXY_TYPE_LABELS, detectIPVersion, detectProxyClient, isPrivateIP } from "@/lib/ip-detection";
@@ -71,7 +72,12 @@ function syncURL(target: string | undefined, mode: QueryOptions["history"]) {
 
 export function readURLQuery(): string | undefined {
   if (typeof window === "undefined") return undefined;
-  return new URLSearchParams(window.location.search).get("q")?.trim() || undefined;
+  const query = new URL(window.location.href).searchParams.get("q");
+  if (query === null) return undefined;
+  const target = normalizeQueryTarget(query);
+  syncURL(target ?? undefined, "replace");
+  // An invalid legacy link is cleaned immediately and rejected by executeQuery.
+  return target ?? "";
 }
 
 // 访客双栈地址：undefined 为检测中，null 为该协议不可用
@@ -133,7 +139,8 @@ export const useIPQueryStore = create<IPQueryState>((set, get) => ({
     });
 
     try {
-      const queryIP = ip?.trim();
+      const queryIP = ip === undefined ? undefined : normalizeQueryTarget(ip) ?? undefined;
+      if (ip !== undefined && !queryIP) throw new Error("无效的 IP 地址或域名");
       const post = (target?: string) => fetch("/api/query", {
         method: "POST",
         headers: {

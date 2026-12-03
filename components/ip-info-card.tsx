@@ -15,6 +15,7 @@ import { useSetMapFocus } from "./map-focus";
 import BGPPeersDialog from "./bgp-peers-dialog";
 import { StackSummary } from "./version-switcher";
 import { NetworkIntelSections } from "./network-intel";
+import { IPRiskPanel } from "./ip-risk";
 import { WebRTCSummary } from "./webrtc-result";
 import { classifyWebRTC, gatherCandidates, type WebRTCResult } from "@/lib/webrtc";
 
@@ -79,6 +80,7 @@ export default function IPInfoCard({ ipData }: { ipData: IPInfo }) {
   const checkWebRTC = async () => {
     if (isCheckingWebRTC) return;
     setCheckingWebRTC(true);
+    setWebRTC(null);
     try {
       const candidates = await gatherCandidates();
       setWebRTC(candidates ? classifyWebRTC(candidates, [ipData.ip, stack.IPv4, stack.IPv6]) : { status: "unsupported", publicIPs: [], localIPs: [], mdnsHidden: false, leakedIPs: [] });
@@ -126,6 +128,7 @@ export default function IPInfoCard({ ipData }: { ipData: IPInfo }) {
 
       <div className="site-body">
         <StatStrip data={ipData} onOpenBGP={(asn, name, trigger) => setSelectedASN({ asn, name, trigger })} />
+        {!isLocalAddress && <IPRiskPanel key={ipData.ip} ip={ipData.ip} />}
         {isAutoDetected && ipData.proxyDetection && <ProxyDetectionSummary result={ipData.proxyDetection} />}
         {isAutoDetected && webrtc && <WebRTCSummary result={webrtc} />}
         <div className="detail-grid">

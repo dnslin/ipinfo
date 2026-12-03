@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { afterEach, mock, test } from "node:test";
+import { afterEach, beforeEach, mock, test } from "node:test";
 import { NextRequest } from "next/server";
 import { detectProxy, detectProxyClient, IP_DETECTION_SOURCES } from "../lib/ip-detection";
 import { GET, POST } from "../app/api/proxy-detection/route";
 
+beforeEach(() => { mock.property(process, "env", { ...process.env, CLIENT_IP_HEADER: "X-Real-IP" }); });
 afterEach(() => mock.restoreAll());
 
 function externalIPs(domestic: string, foreign: string) {
@@ -71,7 +72,7 @@ test("the timeout covers a source that sends headers but never finishes its resp
 test("server-side detection never compares the visitor with the server's own egress", async () => {
   const external = externalIPs("1.1.1.1", "8.8.8.8");
   const result = await detectProxy(new NextRequest("https://example.test/api/proxy-detection", {
-    headers: { "x-forwarded-for": "9.9.9.9" },
+    headers: { "x-real-ip": "9.9.9.9" },
   }));
   assert.equal(external.mock.callCount(), 0);
   assert.equal(result.headerIP, "9.9.9.9");
@@ -86,7 +87,7 @@ test("per-visitor proxy API responses are never shared across visitors", async (
   for (const [index, method] of [GET, POST].entries()) {
     const response = await method(new NextRequest("https://example.test/api/proxy-detection", {
       method: index === 0 ? "GET" : "POST",
-      headers: { "x-forwarded-for": `9.9.9.${index + 1}`, "content-type": "application/json" },
+      headers: { "x-real-ip": `9.9.9.${index + 1}`, "content-type": "application/json" },
       ...(index === 1 ? { body: JSON.stringify({ enableProxyDetection: true }) } : {}),
     }));
     assert.equal(response.status, 200);
@@ -98,7 +99,7 @@ test("the API analyzes browser observations against this request without contact
   const external = externalIPs("4.4.4.4", "4.4.4.4");
   const response = await POST(new NextRequest("https://example.test/api/proxy-detection", {
     method: "POST",
-    headers: { "x-forwarded-for": "8.8.8.8", "content-type": "application/json" },
+    headers: { "x-real-ip": "8.8.8.8", "content-type": "application/json" },
     body: JSON.stringify({ enableProxyDetection: true, domesticIP: "8.8.8.8", foreignIP: "1.1.1.1" }),
   }));
   assert.equal(response.status, 200);
@@ -114,7 +115,7 @@ test("the API normalizes equivalent IPv6 samples before comparing the observatio
   const external = externalIPs("4.4.4.4", "4.4.4.4");
   const response = await POST(new NextRequest("https://example.test/api/proxy-detection", {
     method: "POST",
-    headers: { "x-forwarded-for": "2001:4860:4860::8888", "content-type": "application/json" },
+    headers: { "x-real-ip": "2001:4860:4860::8888", "content-type": "application/json" },
     body: JSON.stringify({ enableProxyDetection: true, domesticIP: "2001:4860:4860:0:0:0:0:8888", foreignIP: "2001:4860:4860::8888" }),
   }));
   assert.equal(response.status, 200);
@@ -129,7 +130,7 @@ test("the API rejects malformed or non-public browser observations", async () =>
   for (const domesticIP of ["not an IP", "127.0.0.1", 123, {}, []]) {
     const response = await POST(new NextRequest("https://example.test/api/proxy-detection", {
       method: "POST",
-      headers: { "x-forwarded-for": "8.8.8.8", "content-type": "application/json" },
+      headers: { "x-real-ip": "8.8.8.8", "content-type": "application/json" },
       body: JSON.stringify({ enableProxyDetection: true, domesticIP, foreignIP: "1.1.1.1" }),
     }));
     assert.equal(response.status, 400);

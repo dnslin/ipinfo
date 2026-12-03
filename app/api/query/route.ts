@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getClientIP } from "@/lib/ip-detection";
-import { LookupError, MAX_BATCH, lookupBatch, lookupTarget } from "@/lib/lookup";
+import { publicLookupError, MAX_BATCH, lookupBatch, lookupTarget } from "@/lib/lookup";
 import { guardRequest, withHeaders } from "@/lib/api-guard";
 
 const NO_STORE = { "Cache-Control": "private, no-store" };
 
 function failure(error: unknown, headers: Headers) {
-  const status = error instanceof LookupError ? error.status : 500;
-  if (status >= 500) console.error("IP查询错误:", error);
-  const body = { error: error instanceof Error ? error.message : "查询失败", ...(error instanceof LookupError && error.code ? { code: error.code } : {}) };
-  return withHeaders(NextResponse.json(body, { status, headers: NO_STORE }), headers);
+  const { status, message, code } = publicLookupError(error);
+  return withHeaders(NextResponse.json({ error: message, code }, { status, headers: NO_STORE }), headers);
 }
 
 // GET请求：获取客户端IP信息；带 ?q= 时查询指定的 IP 或域名
