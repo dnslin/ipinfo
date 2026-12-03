@@ -43,6 +43,14 @@ jobs:
               const report = require(path);
               if (!report.metadata?.vulnerabilities) throw new Error("Registry audit unavailable: " + scope);
               console.log(scope, report.metadata.vulnerabilities);
+              for (const advisory of Object.values(report.advisories ?? {})) {
+                console.log(advisory.module_name, advisory.severity, advisory.url, "patched:", advisory.patched_versions);
+              }
+              for (const vulnerability of Object.values(report.vulnerabilities ?? {})) {
+                for (const advisory of vulnerability.via.filter(item => typeof item === "object")) {
+                  console.log(vulnerability.name, advisory.severity, advisory.url, "affected:", advisory.range);
+                }
+              }
             ' "$scope" "$report" | tee -a "$GITHUB_STEP_SUMMARY"
           done
       - run: pnpm lint

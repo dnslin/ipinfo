@@ -4,7 +4,7 @@ WORKDIR /app
 
 # 只拷贝依赖文件，安装依赖
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN npm install -g pnpm@11.25.0 && pnpm install --frozen-lockfile
+RUN npm install -g pnpm@11.28.5 && pnpm install --frozen-lockfile
 
 # 拷贝全部源码（lib/data 已在 .dockerignore 中排除）
 COPY . .

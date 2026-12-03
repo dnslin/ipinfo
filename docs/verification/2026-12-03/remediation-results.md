@@ -12,7 +12,7 @@
 | S7 查询隐私 | 完整 URL 在生成请求前转换为目标主机。测试覆盖批量拆分、查询回显、旧分享链接、浏览器历史及 CSV。 |
 | S8、S9 公开错误与 DNS | 响应测试覆盖嵌套状态和故障诊断。无记录和仅私有记录的结果一致，超时保留可重试语义。生产模式必须配置公开 DNS 视图。 |
 
-## 构建和测试
+## 本地构建和测试
 
 | 项目 | 结果和验证条件 |
 | --- | --- |
@@ -24,5 +24,11 @@
 | 发布配置 | Compose 校验通过。工作流的 10 个 shell 步骤通过语法和 ShellCheck 检查，8 个 Action 的完整提交 SHA 已对照上游标签核实。模拟公告端点失败时，工作流步骤正确报告失败。 |
 
 默认 Turbopack 构建因 Google Fonts 不可达而失败，使用字体夹具重试时遇到子进程端口监听限制。原生 HTTP 冒烟同样在监听回环端口时遇到 `EPERM`。本机无 Docker daemon socket，尚未实跑容器网络入口。生产和开发两次 `pnpm audit` 均因 registry DNS 不可用而未取得公告清单。
+
+## 发布前 CI
+
+GitHub Actions 在 Linux 上完成了冻结安装、ESLint、类型检查和 204 项单元测试。默认 Turbopack 构建成功，13 项 HTTP 冒烟测试全部通过实际启动的 Docker 容器。启动探测在首次连接重置后成功重试。[CI 运行记录](https://github.com/dnslin/ipinfo/actions/runs/47020740352)
+
+该轮生产依赖审计为零告警，开发依赖审计报告 1 条 critical。ESLint 依赖的 `cross-spawn` 从 `7.0.6` 升至 `7.1.0`，修复 Windows 批处理调用问题。CI 和 Docker 构建使用的 pnpm 从 `11.25.0` 升至 `11.28.5`，修复锁文件来源校验问题。[cross-spawn 公告](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [pnpm 公告](https://github.com/pnpm/pnpm/security/advisories/GHSA-vhr2-359g-qgjm)
 
 在实际部署前，核对反代覆盖的 IP 头与源站端口限制，确认 `DNS_SERVERS` 的公开视图可达，并用真实 IPv6 浏览器检查 WebRTC。地图的 256 MiB 磁盘预算和每分钟 240 次上游请求是可调的单实例默认值。[部署与配置](../../../README.md)
